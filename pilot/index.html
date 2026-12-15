@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png"><title>AI at Work pilot</title>
+<meta name="claude:search" content="A hands-on AI training platform for business teams: six short modules with interactive labs, quick-reference guides, a readiness check, a timed before-and-after task and a time-saved log that roll up into case-study results. Clean white and carbon design with one blue signal color, like a modern course portal or learning hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0B0C0F);--ink:light-dark(#0B0C0F,#FFFFFF);--muted:light-dark(#3A3E48,#C9CEDA);--soft:light-dark(#6B7180,#9AA0AE);
+--panel:light-dark(#F4F6FA,#15171C);--line:light-dark(#D9DDE6,#2A2D35);--blue:#1F49FF;--blue-t:light-dark(#1F49FF,#7D97FF);--blue-50:light-dark(#F2F5FF,#121A3D);--blue-200:light-dark(#C2D0FF,#2B3F99);
+--ok:light-dark(#0E7A4F,#4BD08F);--warn:light-dark(#9A6100,#F2B640);--bad:light-dark(#C4261D,#FF7A70);
+--ok-bg:light-dark(#E7F6EE,#0F2A1E);--warn-bg:light-dark(#FFF4DC,#2E2410);--bad-bg:light-dark(#FDECEA,#33130F);
+--carbon:#0B0C0F;--ease:cubic-bezier(.16,1,.3,1);--f:'Inter Tight','Helvetica Neue',Arial,sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+a{color:var(--blue-t)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(28px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1{font:800 clamp(36px,5.4vw,58px)/1.04 var(--f);letter-spacing:-.035em}
+h2{font:700 clamp(28px,3.4vw,42px)/1.08 var(--f);letter-spacing:-.025em}
+h3{font:700 21px/1.25 var(--f);letter-spacing:-.01em}
+h4{font:600 17px/1.3 var(--f)}
+p{margin:.5em 0}
+.dot{color:var(--blue)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:60ch}
+.small{font-size:14px;color:var(--soft)}
+.num{font-family:var(--m);font-weight:500}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;flex:none}
+.logo svg{height:22px;width:auto}
+.logo span{border-left:1px solid var(--line);padding-left:10px;font-size:15px}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav.main a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav.main a:hover{background:var(--panel);color:var(--ink)}
+nav.main a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:720px){.top .wrap{flex-wrap:wrap;gap:6px}.logo span{display:none}nav.main{margin-left:0;width:100%}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px var(--f);cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#163BE0}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:16px var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;min-height:46px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .row{margin-top:26px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.trackcard{position:relative;background:var(--blue-50);border-radius:28px;padding:clamp(16px,2.4vw,28px);overflow:hidden}
+.trackcard svg{width:100%;height:auto;display:block}
+.trackcard .st text{font:600 16px var(--f);fill:var(--ink);stroke:var(--blue-50);stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.trackcard .st .sub{font:500 12.5px var(--m);fill:var(--soft)}
+.trackcard .st{cursor:pointer}
+.trackcard .st:hover circle.n{stroke-width:5}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px -20px rgba(11,12,15,.4)}
+.stats b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 var(--f);letter-spacing:-.02em}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 2.2s var(--ease) infinite;transform-origin:center;transform-box:fill-box}@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}}
+
+/* framework band */
+.carbon{background:var(--carbon);color:#fff}
+.carbon .small,.carbon .muted{color:#AEB4C2}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px;background:#22252D;border-radius:22px;overflow:hidden}
+.four div{background:var(--carbon);padding:24px 22px}
+.four h3{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em;line-height:1}
+.four p{color:#C9CEDA;font-size:16px}
+.four .tag{font:500 13px var(--m);color:#8C93A3}
+@media(max-width:820px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.four{grid-template-columns:minmax(0,1fr)}}
+
+/* pilot timeline */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px;counter-reset:s}
+.steps div{border-top:3px solid var(--line);padding-top:14px}
+.steps div.on{border-color:var(--blue)}
+.steps .when{font:500 13px var(--m);color:var(--blue-t)}
+.steps p{font-size:15.5px;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* cards / grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.card.link{text-decoration:none;color:var(--ink);transition:border-color .2s,transform .25s var(--ease)}
+.card.link:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f);padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.pill.b{background:var(--blue-50);color:var(--blue-t)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.bar{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .6s var(--ease)}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(18px,2.6vw,30px)}
+
+/* module page */
+.mhead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:860px){.mhead{grid-template-columns:minmax(0,1fr)}}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.obj{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.obj li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:16px}
+.obj li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.idea{border-left:3px solid var(--blue);padding:4px 0 4px 18px}
+.idea p{color:var(--muted);font-size:16px}
+.lab{margin-top:8px}
+.labsteps{padding-left:22px;margin:10px 0 18px;color:var(--muted)}
+.labsteps li{margin:6px 0}
+.mnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+
+/* sorter */
+.sorter{display:grid;gap:10px}
+.sitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.sitem .why{grid-column:1/-1;font-size:15px;color:var(--muted);display:none}
+.sitem.done .why{display:block}
+.sitem.right{border-color:var(--ok)}
+.sitem.wrong{border-color:var(--bad)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f);cursor:pointer}
+.opt[data-k=g].sel{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt[data-k=y].sel{background:#C98A00;border-color:#C98A00;color:#fff}
+.opt[data-k=r].sel{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:620px){.sitem{grid-template-columns:minmax(0,1fr)}}
+
+/* prompt builder */
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:880px){.pb{grid-template-columns:minmax(0,1fr)}}
+.pfield{margin-bottom:12px}
+.pfield label{display:flex;justify-content:space-between;gap:8px}
+.pfield label span{font-weight:400;color:var(--soft);font-size:14px}
+.preview{background:var(--carbon);color:#E8EBF2;border-radius:20px;padding:20px;font:14.5px/1.6 var(--m);white-space:pre-wrap;min-height:220px}
+.preview .k{color:#8FA6FF}
+.meter{display:flex;gap:6px;margin:12px 0}
+.meter i{flex:1;height:8px;border-radius:99px;background:var(--line)}
+.meter i.on{background:var(--blue)}
+
+/* spot the errors */
+.spot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+@media(max-width:880px){.spot{grid-template-columns:minmax(0,1fr)}}
+.notes{background:var(--warn-bg);border-radius:18px;padding:18px 20px;font-size:15.5px}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.draft{border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.sent{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:8px 10px;font:16px/1.5 var(--f);color:var(--ink);cursor:pointer;margin:2px 0}
+.sent:hover{background:var(--panel)}
+.sent.flag{background:var(--blue-50);border-color:var(--blue-200)}
+.sent.hit{background:var(--ok-bg);border-color:var(--ok)}
+.sent.miss{background:var(--bad-bg);border-color:var(--bad)}
+.sent.fp{background:var(--panel);text-decoration:line-through;text-decoration-color:var(--soft)}
+.sent small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+
+/* quiz */
+.q{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
+.q h4{margin-bottom:10px}
+.ans{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 14px;margin:6px 0;font:16px var(--f);cursor:pointer;min-height:46px}
+.ans:hover{border-color:var(--ink)}
+.ans.c{border-color:var(--ok);background:var(--ok-bg)}
+.ans.x{border-color:var(--bad);background:var(--bad-bg)}
+.fb{font-size:15px;color:var(--muted);margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:10px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+#sendst.ok{color:var(--ok)}#sendst.no{color:var(--bad)}
+
+/* scale */
+.scale{display:grid;gap:10px}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sq .opts{flex-wrap:nowrap}
+.sq .opt{width:44px;min-height:44px;padding:0;justify-content:center}
+@media(max-width:620px){.sq{grid-template-columns:minmax(0,1fr)}}
+.area{font:500 13px var(--m);color:var(--blue-t)}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{font-family:var(--m);white-space:nowrap}
+
+/* results */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{border-radius:20px;padding:20px;background:var(--panel)}
+.kpi b{display:block;font:700 clamp(30px,3.4vw,44px)/1 var(--f);letter-spacing:-.03em;margin:6px 0}
+.kpi.hl{background:var(--blue);color:#fff}
+.kpi.hl .small{color:#DCE3FF}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp{display:grid;gap:12px}
+.cmp .r{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:15px}
+.cmp .r .bar{height:14px}
+.cmp .r .bar.pre i{background:var(--soft)}
+@media(max-width:480px){.cmp .r{grid-template-columns:90px minmax(0,1fr) 48px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+.guide h3{margin-bottom:6px}
+.guide ul,.guide ol{padding-left:20px;margin:8px 0;color:var(--muted)}
+.guide li{margin:5px 0}
+.tpl{background:var(--carbon);color:#E8EBF2;border-radius:14px;padding:14px 16px;font:14px/1.6 var(--m);white-space:pre-wrap}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>window.AAS_ENDPOINT='https://script.google.com/macros/s/AKfycbzRGbUJkX2VR7MRWEdx7Ta_R4lmJsIZeZfWwIb2bZ5zTftq1bU0prI6qaOat6JjAvflZw/exec';</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<!-- aas theme switch -->
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('aas-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=null;if(t)d.setAttribute('data-theme',t);})();</script>
+<style id="aas-theme-css">
+.aas-theme-btn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2147483000;width:46px;height:46px;border-radius:50%;border:1px solid rgba(11,12,15,.14);background:#FFFFFF;color:#0B0C0F;display:grid;place-items:center;cursor:pointer;padding:0;margin:0;box-shadow:0 6px 22px rgba(11,12,15,.18);transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.aas-theme-btn:hover{transform:translateY(-2px)}.aas-theme-btn:focus-visible{outline:3px solid #1F49FF;outline-offset:3px}
+.aas-theme-btn svg{width:20px;height:20px;display:block}.aas-theme-btn .i-sun{display:none}
+.aas-theme-btn[aria-pressed=true]{background:#15171C;color:#FFFFFF;border-color:rgba(255,255,255,.2);box-shadow:0 6px 22px rgba(0,0,0,.5)}
+.aas-theme-btn[aria-pressed=true] .i-sun{display:block}.aas-theme-btn[aria-pressed=true] .i-moon{display:none}
+@media print{.aas-theme-btn{display:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="AI at Work pilot home"><svg viewBox="1.56 -55.27 181.62 56.35" role="img" aria-label="aas."><path fill="currentColor" d="M19.53 0.98Q14.31 0.98 10.23 -0.81Q6.15 -2.59 3.860 -6.15Q1.56 -9.72 1.56 -15.14Q1.56 -19.68 3.15 -22.8Q4.74 -25.93 7.54 -27.88Q10.35 -29.83 14.01 -30.88Q17.68 -31.930 21.83 -32.23Q26.46 -32.67 29.3 -33.11Q32.13 -33.54 33.42 -34.47Q34.72 -35.4 34.72 -37.06L34.72 -37.3Q34.72 -39.99 32.86 -41.5Q31.01 -43.02 27.78 -43.02Q24.32 -43.02 22.24 -41.5Q20.17 -39.99 19.58 -37.4L3.61 -37.94Q4.3 -42.92 7.25 -46.85Q10.21 -50.78 15.41 -53.03Q20.61 -55.27 27.98 -55.27Q33.15 -55.27 37.55 -54.05Q41.94 -52.83 45.21 -50.49Q48.49 -48.14 50.29 -44.78Q52.1 -41.41 52.1 -37.11L52.1 0L35.74 0L35.74 -7.67L35.35 -7.67Q33.84 -4.83 31.59 -2.93Q29.35 -1.03 26.34 -0.02Q23.34 0.98 19.53 0.98ZM24.85 -10.45Q27.64 -10.45 29.91 -11.6Q32.18 -12.74 33.52 -14.75Q34.86 -16.75 34.86 -19.43L34.86 -24.56Q34.13 -24.17 33.08 -23.85Q32.03 -23.54 30.76 -23.24Q29.49 -22.95 28.2 -22.75Q26.9 -22.56 25.73 -22.36Q23.24 -22.02 21.51 -21.17Q19.78 -20.31 18.9 -19.04Q18.02 -17.77 18.02 -15.97Q18.02 -13.28 19.92 -11.87Q21.83 -10.45 24.85 -10.45ZM72.23 0.98Q67.01 0.98 62.93 -0.81Q58.85 -2.59 56.56 -6.15Q54.26 -9.72 54.26 -15.14Q54.26 -19.68 55.85 -22.8Q57.44 -25.93 60.25 -27.88Q63.05 -29.83 66.71 -30.88Q70.38 -31.93 74.53 -32.23Q79.17 -32.67 82 -33.11Q84.83 -33.54 86.12 -34.47Q87.42 -35.4 87.42 -37.06L87.42 -37.3Q87.42 -39.99 85.56 -41.5Q83.71 -43.02 80.48 -43.02Q77.02 -43.02 74.94 -41.5Q72.87 -39.99 72.28 -37.4L56.31 -37.94Q57 -42.92 59.95 -46.85Q62.91 -50.78 68.11 -53.03Q73.31 -55.27 80.68 -55.27Q85.86 -55.27 90.25 -54.05Q94.64 -52.83 97.92 -50.49Q101.19 -48.14 102.99 -44.78Q104.8 -41.41 104.8 -37.11L104.8 0L88.44 0L88.44 -7.67L88.05 -7.67Q86.54 -4.83 84.29 -2.93Q82.05 -1.03 79.04 -0.02Q76.04 0.98 72.23 0.98ZM77.55 -10.45Q80.34 -10.45 82.61 -11.6Q84.88 -12.74 86.22 -14.75Q87.56 -16.75 87.56 -19.43L87.56 -24.56Q86.83 -24.17 85.78 -23.85Q84.73 -23.54 83.46 -23.24Q82.19 -22.95 80.9 -22.75Q79.61 -22.56 78.43 -22.36Q75.94 -22.02 74.21 -21.17Q72.48 -20.31 71.6 -19.04Q70.72 -17.77 70.72 -15.97Q70.72 -13.28 72.62 -11.87Q74.53 -10.45 77.55 -10.45ZM157.06 -37.89L141.19 -37.5Q140.85 -40.04 138.58 -41.7Q136.31 -43.36 132.89 -43.36Q129.87 -43.36 127.79 -42.16Q125.71 -40.97 125.71 -38.92Q125.71 -37.3 127.01 -36.08Q128.3 -34.86 131.77 -34.18L142.27 -32.23Q150.42 -30.71 154.43 -27.1Q158.43 -23.49 158.43 -17.48Q158.43 -11.87 155.16 -7.71Q151.89 -3.56 146.2 -1.27Q140.51 1.03 133.19 1.03Q121.52 1.03 114.78 -3.78Q108.04 -8.59 107.06 -16.7L124.2 -17.09Q124.79 -14.11 127.18 -12.57Q129.57 -11.04 133.23 -11.04Q136.6 -11.04 138.7 -12.28Q140.8 -13.53 140.8 -15.53Q140.8 -18.99 134.16 -20.26L124.64 -22.12Q116.49 -23.68 112.46 -27.64Q108.43 -31.59 108.43 -37.89Q108.43 -43.41 111.38 -47.27Q114.34 -51.12 119.76 -53.2Q125.18 -55.27 132.6 -55.27Q143.68 -55.27 150.06 -50.63Q156.43 -46 157.06 -37.89Z"/><circle fill="#1F49FF" cx="173.4" cy="-8.71" r="9.78"/></svg>
+<span>AI at Work pilot</span></a>
+  <nav class="main" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#course">Course</a><a href="#check">Readiness check</a><a href="#guides">Guides</a><a href="#results">My results</a><a href="#facilitator">Facilitator</a>
+  </nav>
+</div></header>
+<main id="app"><div class="band"><div class="wrap"><h1>AI at Work pilot<span class="dot">.</span></h1><p class="lede">Loading the course…</p></div></div></main>
+<footer class="band"><div class="wrap">
+  <span>Advanced Automated Services · AI at Work pilot · Content checked December 14, 2026</span>
+  <span>Your progress is saved in this browser only. Consider it done<span class="dot">.</span></span>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ---------- content ---------- */
+const FW=[
+ {k:'Pick',t:'Choose the right task and the right tool. Know what AI is good at, and where a person must lead.',s:'Delegation'},
+ {k:'Brief',t:'Give the AI what a new colleague would need: who it is for, the task, the context, the format, and what to flag.',s:'Description'},
+ {k:'Check',t:'Read the output like an editor. Numbers, names, facts, missing pieces and tone, every time.',s:'Discernment'},
+ {k:'Own',t:'Keep sensitive data out, be open about AI use, and stand behind what you send. The person signs.',s:'Diligence'}
+];
+const M=[
+{id:'m1',fw:'Pick',title:'AI in plain English',min:40,short:'Plain English',
+ intro:'What today’s AI assistants actually do, where they shine, where they slip, and the three ways a team can work with them.',
+ obj:['Explain in one sentence why AI can be fluent and wrong at the same time','Name the AI tool your company has approved and what it can reach','Decide whether a task is a good fit, needs care, or stays with a person'],
+ ideas:[
+  ['It predicts. It doesn’t know.','An AI assistant writes the most likely next words based on patterns from a huge amount of text. That is why it sounds confident, and why it can be confidently wrong.'],
+  ['Strong at drafts and reshaping','First drafts, summaries, rewriting for a new audience, pulling fields out of messy text, brainstorming options and explaining a document in plain words.'],
+  ['Weak where facts must be exact','Figures, prices, names, quotes, legal or policy answers and recent events. It can help, but only with the right source in front of it and a person checking.'],
+  ['Three ways to work with it','Automation: AI does a defined step. Augmentation: you think and draft together and you decide. Agency: AI carries out several steps for you inside limits you set. Most teams start with augmentation.'],
+  ['What changed in 2026','The main business assistants (ChatGPT, Claude, Gemini and Microsoft 365 Copilot) can now search the web, read your files, connect to email and drives, and run multi-step tasks. More reach means more care about what you connect.']
+ ],
+ lab:{title:'Good fit, use with care, or keep human?',steps:['Sort each task below. Choose the answer you would give your own team.','Read the reason that appears after each choice.','Then open your approved tool and try one of the “good fit” tasks on a made-up example.'],widget:'fit'},
+ quiz:[
+  ['Why can an AI assistant state something false with total confidence?',['It writes likely-sounding text from patterns, not looked-up facts','It is hiding the real answer from you','Only free versions make mistakes'],0,'Fluency comes from patterns. Accuracy has to come from sources and your check.'],
+  ['Which task is the best first fit for AI at work?',['Final sign-off on a customer contract','A first draft of a routine customer email that you review','Deciding who gets promoted'],1,'Routine, text-heavy, easy to check, and a person still sends it.'],
+  ['In “augmentation”, who makes the decision?',['The AI tool','The vendor','You'],2,'Augmentation means AI helps you think and draft. You decide.']
+ ]},
+{id:'m2',fw:'Own',title:'Safe use: the data traffic light',min:35,short:'Safe use',
+ intro:'One simple habit keeps your company out of trouble: sort the information before it goes into any AI tool.',
+ obj:['Sort information into green, yellow and red before using AI','Use the company’s approved business account, not a personal one','Know what to do the same day if something sensitive slips in'],
+ ideas:[
+  ['Green: public or made up','Your website copy, published prices, blank templates, made-up practice examples. Fine in any tool your company approved.'],
+  ['Yellow: internal, not sensitive','Meeting notes, draft plans, internal how-to documents, internal sales totals. Only in the company’s business account and only if your policy allows it.'],
+  ['Red: keep it out','Customer or employee personal details, health or financial account data, passwords, HR files, anything under NDA, trade secrets. Not in AI tools unless your company has approved a tool for that exact data. Replace names with “Customer A” first.'],
+  ['Work account, not personal','The major business plans say they don’t train on your business data by default. Free personal accounts may follow different rules. Use the account your company gave you, and check its settings.'],
+  ['The person signs','You are responsible for anything you send, AI-assisted or not. If sensitive data slips in, delete the chat if you can and tell your manager the same day.']
+ ],
+ lab:{title:'Traffic light sort',steps:['Choose green, yellow or red for each item.','Read the reason after each choice. Aim for 10 of 12.','Write down one red item from your own job and how you would anonymize it.'],widget:'traffic'},
+ quiz:[
+  ['A customer’s name, address and order history is…',['Green','Yellow','Red'],2,'Personal customer data is red. Leave it out or replace it with placeholders.'],
+  ['Notes from an internal team meeting are usually…',['Green: use them anywhere','Yellow: business account only, if policy allows','Red: never'],1,'Internal but not sensitive. Use the approved work account.'],
+  ['You pasted an employee’s review into a chat by mistake. What first?',['Nothing, it’s fine','Delete the chat if you can and tell your manager today','Ask the AI to forget it'],1,'Fast, honest reporting is the rule. The AI cannot promise to forget.']
+ ]},
+{id:'m3',fw:'Brief',title:'Brief it like a colleague',min:50,short:'Briefing',
+ intro:'Most prompts are one sentence. Work-ready prompts have five parts, and they take less than a minute to write.',
+ obj:['Write a five-part prompt: role, task, context, format, check','Improve a weak answer by replying with what to change','Save a prompt that works so you never write it twice'],
+ ideas:[
+  ['Role: who it’s helping','“You’re helping the front desk of a dental office.” One line sets the vocabulary and the stakes.'],
+  ['Task and context','Say the exact output you want, then paste what it should use (notes, an email, a policy) and who will read it.'],
+  ['Format: what good looks like','Length, structure and tone. “Three bullets, under 120 words, warm but brief.” Paste an example if you have one.'],
+  ['Check: what to flag','“Flag anything you’re unsure about and list what you assumed.” This makes the review faster and more honest.'],
+  ['Iterate, don’t restart','Reply with what to change: “Shorter. Drop the second point. Add the deadline.” Or ask it to ask you three questions before it starts.']
+ ],
+ lab:{title:'Prompt builder',steps:['Pick a starter or start blank.','Fill the five parts. Watch the meter and the preview.','Copy the prompt into your approved tool, then compare it with a one-line prompt for the same job.'],widget:'prompt'},
+ quiz:[
+  ['Which part tells the AI what the output should look like?',['Role','Format','Context'],1,'Format covers length, structure and tone.'],
+  ['The first answer is too long and too formal. Best next step?',['Start a new chat from scratch','Reply: “Half the length, friendlier, keep the deadline”','Give up and write it yourself'],1,'Iterating in the same chat keeps the context and is fastest.'],
+  ['Why add a “Check” line?',['It makes the AI more creative','It asks the AI to flag doubts and assumptions so your review is faster','It is required by law'],1,'Flagged doubts point your review to the risky parts.']
+ ]},
+{id:'m4',fw:'Check',title:'Check the work',min:40,short:'Checking',
+ intro:'AI drafts are fast. The value is real only if a person catches what’s wrong before it reaches a customer.',
+ obj:['Use a five-point check on every AI draft','Compare a draft against its source and find what changed','Know when to verify with a second source'],
+ ideas:[
+  ['Numbers','Every price, date, percentage and total. AI often swaps or invents figures that look right.'],
+  ['Names and facts','People, products, places and policies. Compare with the source, not with memory.'],
+  ['Claims and sources','Anything it adds that wasn’t in your material, like warranties, guarantees, statistics or quotes. If you can’t find the source, cut it.'],
+  ['Missing pieces','What the reader needs that the draft left out: deadlines, next steps, conditions.'],
+  ['Tone and fit','Would you send this with your name on it? Right length, right voice, nothing that over-promises.']
+ ],
+ lab:{title:'Spot the errors',steps:['Read the meeting notes on the left. They are the only source.','Click every sentence in the AI draft that doesn’t match the notes.','Press “Show answers” to see what you caught and what you missed.'],widget:'spot'},
+ quiz:[
+  ['The draft says “lifetime warranty” but your notes don’t mention one. You…',['Keep it, it sounds good','Cut it, or confirm it with the owner first','Ask the AI if it’s true'],1,'Unsourced claims are a liability. Cut or confirm.'],
+  ['Best way to check figures in an AI summary?',['Compare each one with the source document','Ask the AI to double-check itself','Trust it if it looks right'],0,'Self-checks help, but only the source settles it.'],
+  ['Which is a “missing piece” problem?',['A typo','The draft forgets the reply-by date the customer needs','A long sentence'],1,'Missing information is as risky as wrong information.']
+ ]},
+{id:'m5',fw:'Pick',title:'Find your best AI workflows',min:40,short:'Workflows',
+ intro:'The biggest wins come from boring, repeated work. Score your own tasks and pick the one to fix first.',
+ obj:['List the tasks you repeat every week','Score them on time, frequency, risk and how easy they are to check','Choose one workflow for your 30-day practice sprint'],
+ ideas:[
+  ['Good fits','Frequent, text-heavy, repeatable, low risk and easy to check: replies, summaries, first drafts, reformatting, pulling data from documents.'],
+  ['Poor fits','Rare, high-stakes, needs judgment you can’t verify, or involves red data. Leave these with a person for now.'],
+  ['Hours, not hype','A 15-minute task done 10 times a week is 2.5 hours. Saving half of it gives back more than a dramatic one-off.'],
+  ['One workflow first','Pick one, get it working, measure it, then share it with the team. Ten half-tried ideas save nothing.']
+ ],
+ lab:{title:'Workflow picker',steps:['Edit the sample tasks or add your own.','Enter how often you do each one, the minutes it takes, the risk and how easy it is to check.','The top-scored task is your sprint candidate. Press “Make it my sprint”.'],widget:'flow'},
+ quiz:[
+  ['Which is the strongest first workflow?',['A yearly strategy plan','Weekly customer follow-up emails that take 15 minutes each','A one-time legal review'],1,'Frequent, repeatable and easy to check.'],
+  ['A task uses red data. What does that do to its score?',['Nothing','It moves it down or out until an approved tool is in place','It moves it up'],1,'Risk outweighs time saved.'],
+  ['How many workflows should you start with?',['One','Five','As many as possible'],0,'One working workflow beats many half-tried ones.']
+ ]},
+{id:'m6',fw:'Own',title:'Make it stick and measure it',min:35,short:'Measure',
+ intro:'Turn your best prompt into a saved assistant, run a 30-day sprint, and log the time you get back.',
+ obj:['Save a working prompt as a reusable assistant or template','Run your workflow at least three times a week for 30 days','Log minutes before and after so the results are real'],
+ ideas:[
+  ['Save it once, reuse it daily','Every major tool can save instructions and files as a reusable assistant (ChatGPT calls them GPTs or projects, Claude has Projects, Gemini has Gems, Copilot has agents). Or keep a shared prompt document.'],
+  ['Build a team library','One page per workflow: the prompt, an example input, an example output, and the check list. New hires get it on day one.'],
+  ['Measure the work, not the workshop','Time the same task before and after, score quality with the same checklist, and count weekly uses. Attendance and smiles don’t count.'],
+  ['Share what works','A two-minute show-and-tell each week spreads good workflows faster than any policy.']
+ ],
+ lab:{title:'Time-saved log',steps:['Each time you use your workflow, log the minutes it took the old way and with AI.','Check the weekly total. It feeds your results page.','At day 30, copy your results for the facilitator.'],widget:'log'},
+ quiz:[
+  ['What makes a pilot result believable?',['Attendance numbers','The same task timed before and after, plus a quality check','A good feeling in the room'],1,'Before and after on the same work is the proof.'],
+  ['Where should a working prompt live?',['In your head','In a saved assistant or shared prompt library','Nowhere, write a new one each time'],1,'Saved prompts make results repeatable.'],
+  ['During the 30-day sprint, aim to use your workflow…',['Once','At least three times a week','Only if you have spare time'],1,'Habit is what turns training into saved hours.']
+ ]}
+];
+const FIT={opts:[['f','Good fit'],['c','Use with care'],['h','Keep human']],items:[
+ ['Draft a first reply to a routine customer question','f','Routine, easy to check, and you still send it.'],
+ ['Summarize a 20-page vendor proposal into one page','f','A classic strength. Check key numbers against the original.'],
+ ['Decide which employee gets promoted','h','A people decision with real consequences. AI can help organize notes, not decide.'],
+ ['Total the line items on a client invoice','c','AI can slip on arithmetic. Use a spreadsheet or the tool’s calculation feature, then check.'],
+ ['Brainstorm 10 names for a new service','f','Low risk and you pick the winner.'],
+ ['Tell a customer what their contract legally means','h','Legal advice needs a qualified person.'],
+ ['Pull dates and amounts from 30 emails into a table','f','Great time saver. Spot-check a sample of rows.'],
+ ['Write a post about this week’s industry news','c','Recent facts may be wrong or out of date. Verify every claim with a source.']
+]};
+const TL={opts:[['g','Green'],['y','Yellow'],['r','Red']],items:[
+ ['Your company’s public pricing page','g','Already public.'],
+ ['A blank invoice template','g','No real data in it.'],
+ ['Notes from an internal meeting about next quarter’s schedule','y','Internal but not sensitive. Business account only.'],
+ ['A customer’s full name, address and order history','r','Personal customer data. Replace with placeholders.'],
+ ['An employee’s performance review','r','HR files stay out.'],
+ ['A press release you already published','g','Public information.'],
+ ['The login password for your CRM','r','Never share credentials with any tool.'],
+ ['Last month’s sales totals by region (internal)','y','Internal figures. Approved business account, if policy allows.'],
+ ['A supplier contract marked confidential under NDA','r','The NDA governs it, not convenience.'],
+ ['A made-up customer complaint for practice','g','Fictional data is the safest way to practice.'],
+ ['A client’s health information','r','Highly sensitive and often regulated.'],
+ ['A draft of an internal process checklist','y','Internal, low sensitivity. Business account only.']
+]};
+const SPOT={notes:['Client: Rivera Bakery (fictional)','Job: replace the gas lines on both ovens','Quote: $4,800, valid 30 days','Start: Tuesday, March 9, pending permit','Crew lead: Sam','Client asked about weekends. We said weekdays only.','Deposit: 25% before start'],
+ sents:[
+ ['Hi Ms. Rivera, thanks for meeting with us today.',0,''],
+ ['As discussed, we’ll replace the gas lines on both of your ovens.',0,''],
+ ['Your quote is $8,400 and is valid for 30 days.',1,'Numbers: the notes say $4,800. Digits were swapped.'],
+ ['Work starts Tuesday, March 9, pending permit approval.',0,''],
+ ['Sam, our crew lead, will be your point of contact.',0,''],
+ ['We’re happy to schedule the work on a weekend so your bakery stays open.',1,'Facts: the notes say weekdays only. The draft promises the opposite.'],
+ ['A 50% deposit is due before we begin.',1,'Numbers: the deposit is 25%.'],
+ ['All of our work comes with a lifetime warranty.',1,'Claims: no warranty appears in the notes. Invented claims create liability.'],
+ ['Reply to this email to confirm, and we’ll lock in your date.',0,'']
+]};
+const STARTERS={
+ 'Customer reply':{role:'You’re helping the customer service team at a small home-services company.',task:'Draft a reply to the customer email below.',context:'Customer email: “My technician was two hours late and nobody called. I want to know why.” Facts: the van broke down; we offer a 10% credit on the next visit. Audience: an upset long-time customer.',format:'Under 120 words. Apologize once, explain briefly, offer the credit, give one next step. Warm, plain language.',check:'Flag anything you assumed and anything I should confirm before sending.'},
+ 'Meeting summary':{role:'You’re helping an operations manager at a 40-person company.',task:'Summarize the meeting notes below for people who missed the meeting.',context:'Paste the notes here. Audience: the full team.',format:'Three sections: decisions, action items with owner and date, open questions. Bullets, under 200 words.',check:'List any action item without a clear owner or date.'},
+ 'Job post':{role:'You’re helping the owner of a small accounting firm.',task:'Write a job post for a part-time bookkeeper.',context:'20 hours a week, hybrid, QuickBooks experience required, pay range to be added by me. Audience: local candidates.',format:'Title, 3-sentence intro, 5 duties, 4 requirements, how to apply. Friendly and clear.',check:'Flag anything that could read as exclusionary or that I need to fill in.'},
+ 'Social post':{role:'You’re helping a local bakery’s owner with marketing.',task:'Write a LinkedIn post announcing our new catering menu.',context:'Launches next Monday. Boxes for 10 to 50 people. Order 48 hours ahead. Audience: office managers nearby.',format:'Under 90 words, one clear call to action, no hashtags beyond two.',check:'Don’t invent prices or claims. List what I should add.'}
+};
+const PF=[['role','Role','who it’s helping'],['task','Task','the exact output'],['context','Context','what to use and who reads it'],['format','Format','length, structure, tone'],['check','Check','what to flag']];
+const READY=[
+ ['Mindset','I see clear ways AI could help with my own work.'],
+ ['Mindset','I feel comfortable trying AI on real tasks.'],
+ ['Mindset','I know AI output needs a person’s check before it’s used.'],
+ ['Skills','I can write a prompt that gets a useful first draft.'],
+ ['Skills','I can spot errors or made-up details in AI output.'],
+ ['Skills','I know which information is safe to put into an AI tool.'],
+ ['Access','I have an AI tool my company approved for work.'],
+ ['Access','I know my company’s rules for using AI.'],
+ ['Access','I have time set aside to practice AI on real work.']
+];
+const FLOW0=[
+ {n:'Customer follow-up emails',f:10,m:12,r:'l',e:'e'},
+ {n:'Weekly team status update',f:1,m:45,r:'l',e:'e'},
+ {n:'Summarizing vendor quotes',f:3,m:30,r:'m',e:'m'},
+ {n:'Responding to online reviews',f:5,m:10,r:'l',e:'e'},
+ {n:'Payroll corrections',f:2,m:20,r:'h',e:'h'}
+];
+
+/* ---------- state ---------- */
+const KEY='aas-pilot-v1';
+const blank=()=>({name:'',team:'',ready:{before:{},after:{}},quiz:{},done:{},sort:{},prompt:{role:'',task:'',context:'',format:'',check:''},spot:{pick:[],shown:false},flows:FLOW0.map(x=>({...x})),sprint:'',log:[],timed:{a:'',b:'',qa:'',qb:''},rate:45,cohort:'',nps:'',comment:'',quoteOk:false,consent:false,sent:''});
+let S=blank();
+const boot=d=>{
+ try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+ if(d&&d.S)S=Object.assign(blank(),d.S);
+ window.claude?.hot?.snapshot?.(()=>({S}));
+ route();
+};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const copy=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>toast(msg||'Copied'),()=>toast('Copy blocked. Select the text and copy it.'))}catch(e){toast('Copy blocked. Select the text and copy it.')}};
+
+/* ---------- sending results (Google Sheet backend) ----------
+ Works when this page is served by the AAS Apps Script web app (google.script.run),
+ or from any host that sets window.AAS_ENDPOINT to the web app URL. Otherwise it stays hidden. */
+const CAN_SEND=!!(window.google&&google.script&&google.script.run)||!!window.AAS_ENDPOINT;
+const sendData=(source,data)=>new Promise((ok,no)=>{
+ if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e&&e.message||String(e))).record(source,data);return}
+ if(window.AAS_ENDPOINT){fetch(window.AAS_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source,data})}).then(ok,()=>no('No connection. Try again.'));return}
+ no('Sending is not available on this copy of the page.')});
+const localDate=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+
+/* ---------- derived ---------- */
+const doneCount=()=>M.filter(m=>S.done[m.id]).length;
+const quizScore=id=>{const m=M.find(x=>x.id===id),a=S.quiz[id]||{};return m.quiz.reduce((n,q,i)=>n+(a[i]===q[2]?1:0),0)};
+const quizTotal=()=>M.reduce((n,m)=>n+quizScore(m.id),0);
+const readyAvg=(w,area)=>{const r=S.ready[w]||{};const v=READY.map((q,i)=>[q[0],r[i]]).filter(x=>(!area||x[0]===area)&&x[1]);return v.length?v.reduce((n,x)=>n+x[1],0)/v.length:null};
+const readyDone=w=>Object.keys(S.ready[w]||{}).length===READY.length;
+const weekly=()=>{const now=Date.now(),wk=7*864e5;const rec=S.log.filter(l=>now-l.ts<wk);return rec.reduce((n,l)=>n+Math.max(0,l.before-l.after),0)};
+const totalSaved=()=>S.log.reduce((n,l)=>n+Math.max(0,l.before-l.after),0);
+const flowScore=f=>{const hrs=f.f*f.m*4.33/60;const r={l:1,m:.6,h:.15}[f.r];const e={e:1,m:.75,h:.45}[f.e];return Math.round(hrs*r*e*10)/10};
+const r2=n=>n==null?null:Math.round(n*100)/100;
+const resObj=()=>{const a=+S.timed.a||null,b=+S.timed.b||null;const days=S.log.length?Math.max(7,(Date.now()-Math.min(...S.log.map(l=>l.ts)))/864e5):7;
+ return {name:S.name,team:S.team,a,b,qa:+S.timed.qa||null,qb:+S.timed.qb||null,rb:readyAvg('before'),ra:readyAvg('after'),hrs:Math.round(totalSaved()/6)/10,uses:Math.round(S.log.length/(days/7)*10)/10,quiz:quizTotal(),done:doneCount(),sprint:S.sprint}};
+const sendObj=()=>{const o=resObj(),ans=w=>{const v=READY.map((q,i)=>S.ready[w][i]??'');return v.some(x=>x!=='')?v.join(','):''};
+ return Object.assign({},o,{date:localDate(),stage:readyDone('after')?'Final (week 7)':readyDone('before')?'Kickoff':'In progress',
+  rb:r2(o.rb),ra:r2(o.ra),mb:r2(readyAvg('before','Mindset')),sb:r2(readyAvg('before','Skills')),ab:r2(readyAvg('before','Access')),
+  ma:r2(readyAvg('after','Mindset')),sa:r2(readyAvg('after','Skills')),aa:r2(readyAvg('after','Access')),rbx:ans('before'),rax:ans('after'),
+  nps:S.nps===''?null:+S.nps,comment:S.comment,quoteOk:!!S.quoteOk,consent:!!S.consent,rollup:'AASPILOT|'+JSON.stringify(o)})};
+const fmt=(n,d=1)=>n==null||isNaN(n)?'–':(Math.round(n*10**d)/10**d).toLocaleString();
+const nextModule=()=>M.find(m=>!S.done[m.id])||M[5];
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{
+ const n=doneCount(),nx=nextModule();
+ const pts=[[70,300],[190,170],[330,250],[450,110],[590,200],[700,70]];
+ const path='M70 300 C120 300 140 170 190 170 S290 250 330 250 S400 110 450 110 S540 200 590 200 S660 70 700 70';
+ const st=M.map((m,i)=>{const[x,y]=pts[i],d=S.done[m.id],cur=m.id===nx.id&&!d;const ly=y<150?y+50:y-38;
+  return `<g class="st" data-go="${m.id}" tabindex="0" role="link" aria-label="Module ${i+1}: ${esc(m.title)}">
+  ${cur?`<circle class="pulse" cx="${x}" cy="${y}" r="20" fill="#1F49FF" opacity=".5"/>`:''}
+  <circle class="n" cx="${x}" cy="${y}" r="20" fill="${d?'#1F49FF':'var(--bg)'}" stroke="#1F49FF" stroke-width="${cur?5:3}"/>
+  ${d?`<path d="M${x-8} ${y} l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" style="font:700 15px var(--f);fill:var(--blue-t)">${i+1}</text>`}
+  <text x="${x}" y="${ly}" text-anchor="middle">${esc(m.short)}</text>
+  <text class="sub" x="${x}" y="${ly+18}" text-anchor="middle">${m.fw} · ${m.min} min</text></g>`}).join('');
+ const hrs=totalSaved()/60;
+ return `<section class="band"><div class="wrap hero">
+  <div>
+   <span class="pill b">Hands-on AI training for business teams</span>
+   <h1 style="margin-top:16px">Use AI on your real work, safely, and prove it saved time<span class="dot">.</span></h1>
+   <p class="lede">Six short modules, live labs on your own tasks, and a 30-day practice sprint. Every lesson ends with something you can use on Monday.</p>
+   <div class="row">
+    <a class="btn pri" href="#${nx.id}">${n?`Continue: ${esc(nx.title)}`:'Start module 1'}</a>
+    <a class="btn" href="#check">${readyDone('before')?'Retake readiness check':'Take the 3-minute readiness check'}</a>
+   </div>
+  </div>
+  <div class="trackcard" aria-label="Course path">
+   <svg viewBox="20 30 730 320" role="img" aria-label="Course path with six modules">
+    <path d="${path}" fill="none" stroke="var(--blue-200)" stroke-width="6" stroke-linecap="round"/>
+    <path d="${path}" fill="none" stroke="#1F49FF" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(0,(n/5)*100)} 100"/>
+    ${st}
+   </svg>
+   <div class="stats"><div><span class="small">Modules done</span><b class="num">${n} of 6</b></div><div><span class="small">Quiz points</span><b class="num">${quizTotal()} of 18</b></div><div><span class="small">Time saved</span><b class="num">${fmt(hrs)} h</b></div></div>
+  </div>
+ </div></section>
+ <section class="band carbon"><div class="wrap">
+  <h2>Four habits run through every module: Pick. Brief. Check. Own<span class="dot">.</span></h2>
+  <div class="four">${FW.map(f=>`<div><h3>${f.k}<span class="dot">.</span></h3><p>${f.t}</p></div>`).join('')}</div>
+  <p class="small" style="margin-top:16px">The four habits follow the competencies in the AI Fluency Framework by Rick Dakan and Joseph Feller (delegation, description, discernment, diligence). AAS course content is original and is not affiliated with or endorsed by the framework’s authors or Anthropic.</p>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <div class="sechead"><div><h2>How the pilot runs</h2><p class="lede">Seven weeks from kickoff to a results report your team can stand behind.</p></div><a class="btn" href="#facilitator">Facilitator guide</a></div>
+  <div class="steps">${[
+   ['Week 0','Kickoff','Readiness check, the timed “before” task, and tool access confirmed.'],
+   ['Week 1','Live session 1','Modules 1 to 3: plain English, safe use, briefing. About 3 hours.'],
+   ['Week 2','Live session 2','Modules 4 to 6: checking, workflows, measuring. Timed “after” task.'],
+   ['Weeks 3 to 6','Practice sprint','Use one workflow 3+ times a week and log time saved. 15-minute weekly check-ins.'],
+   ['Week 7','Results','Readiness retake, cohort numbers, quotes with permission, case study.']
+  ].map((s,i)=>`<div class="${i<=Math.min(4,Math.floor(n/3)+(readyDone('before')?1:0))?'on':''}"><div class="when">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join('')}</div>
+ </div></section>
+ <section class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="sechead"><h2>Modules</h2><a class="btn" href="#course">See all</a></div>
+  ${moduleGrid()}
+ </div></section>`;
+};
+const moduleGrid=()=>`<div class="grid">${M.map((m,i)=>`<a class="card link" href="#${m.id}">
+  <div class="meta"><span>Module ${i+1} · ${m.min} min</span>${S.done[m.id]?'<span class="pill ok">Done</span>':`<span class="pill b">${m.fw}</span>`}</div>
+  <h3>${esc(m.title)}</h3><p class="small" style="color:var(--muted)">${esc(m.intro)}</p>
+  <div class="bar" style="margin-top:auto"><i style="width:${Math.round(quizScore(m.id)/3*100)}%"></i></div>
+  <span class="small">Quiz ${quizScore(m.id)} of 3</span></a>`).join('')}</div>`;
+V.course=()=>`<section class="band"><div class="wrap">
+ <div class="sechead"><div><h1>Course<span class="dot">.</span></h1><p class="lede">About four hours of content across two live sessions. Each module has a lesson, a lab and a three-question check.</p></div>
+ <div style="min-width:220px"><span class="small">${doneCount()} of 6 done</span><div class="bar" style="margin-top:8px"><i style="width:${doneCount()/6*100}%"></i></div></div></div>
+ ${moduleGrid()}
+ <div class="panel" style="margin-top:28px"><h3>Before you start</h3><p style="color:var(--muted)">Take the <a href="#check">readiness check</a> and the timed “before” task on <a href="#results">My results</a>. They are your starting point, so the change you see at the end is real.</p></div>
+</div></section>`;
+
+V.module=id=>{
+ const i=M.findIndex(m=>m.id===id),m=M[i],prev=M[i-1],next=M[i+1];
+ return `<section class="band" style="background:var(--blue-50)"><div class="wrap mhead">
+  <div><div class="crumbs"><a class="pill" href="#course">Course</a><span class="pill">Module ${i+1} of 6</span><span class="pill b">${m.fw}</span><span class="pill">${m.min} min</span></div>
+  <h1>${esc(m.title)}<span class="dot">.</span></h1><p class="lede">${esc(m.intro)}</p></div>
+  <div class="card"><h4>By the end you can</h4><ul class="obj">${m.obj.map(o=>`<li><span>${esc(o)}</span></li>`).join('')}</ul></div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>Key ideas</h2>
+  <div class="ideas">${m.ideas.map(x=>`<div class="idea"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join('')}</div>
+ </div></section>
+ <section class="band" style="background:var(--panel)"><div class="wrap lab">
+  <div class="sechead"><div><span class="pill b">Lab</span><h2 style="margin-top:10px">${esc(m.lab.title)}</h2></div></div>
+  <ol class="labsteps">${m.lab.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <div id="widget"></div>
+ </div></section>
+ <section class="band"><div class="wrap" style="max-width:860px">
+  <h2>Quick check</h2><p class="small">Three questions. Your answers are saved.</p>
+  <div id="quiz" style="margin-top:16px"></div>
+  <div class="mnav">
+   ${prev?`<a class="btn" href="#${prev.id}">Back: ${esc(prev.title)}</a>`:'<a class="btn" href="#course">All modules</a>'}
+   <button class="btn pri" id="complete">${S.done[m.id]?'Completed. ':'Mark complete'}${next?' and go to next':''}</button>
+  </div>
+ </div></section>`;
+};
+
+V.check=()=>{
+ const w=S._rw||(readyDone('before')?'after':'before');
+ return `<section class="band"><div class="wrap two" style="align-items:start">
+ <div><h1>Readiness check<span class="dot">.</span></h1>
+  <p class="lede">Nine statements across mindset, skills and access. Take it at kickoff, then again at the end of the sprint. It takes about three minutes.</p>
+  <div class="row" style="margin-top:16px" role="tablist">
+   <button class="opt ${w==='before'?'sel':''}" data-rw="before" role="tab" aria-selected="${w==='before'}">Before (kickoff)</button>
+   <button class="opt ${w==='after'?'sel':''}" data-rw="after" role="tab" aria-selected="${w==='after'}">After (week 7)</button>
+  </div>
+  <p class="small" style="margin-top:12px">1 means strongly disagree. 5 means strongly agree.</p>
+  <div class="scale" id="scale">${READY.map((q,i)=>`<div class="sq"><div><span class="area">${q[0]}</span><div>${esc(q[1])}</div></div>
+   <div class="opts" role="radiogroup" aria-label="${esc(q[1])}">${[1,2,3,4,5].map(v=>`<button class="opt ${S.ready[w][i]===v?'sel':''}" data-q="${i}" data-v="${v}" role="radio" aria-checked="${S.ready[w][i]===v}">${v}</button>`).join('')}</div></div>`).join('')}</div>
+ </div>
+ <div class="panel" style="position:sticky;top:90px"><h3>Your profile</h3>
+  <p class="small">${readyDone(w)?'Complete.':`${Object.keys(S.ready[w]).length} of 9 answered.`}</p>
+  <div class="cmp" style="margin-top:14px">${['Mindset','Skills','Access'].map(a=>{const b=readyAvg('before',a),f=readyAvg('after',a);
+   return `<div><h4>${a}</h4><div class="r"><span class="small">Before</span><div class="bar pre"><i style="width:${(b||0)/5*100}%"></i></div><span class="num">${fmt(b)}</span></div>
+   <div class="r"><span class="small">After</span><div class="bar"><i style="width:${(f||0)/5*100}%"></i></div><span class="num">${fmt(f)}</span></div></div>`}).join('')}</div>
+  <p style="margin-top:16px;color:var(--muted)">${tip()}</p>
+ </div>
+ </div></section>`;
+};
+const tip=()=>{const a=['Mindset','Skills','Access'].map(x=>[x,readyAvg(S.ready.after&&readyDone('after')?'after':'before',x)]).filter(x=>x[1]!=null);if(!a.length)return'Answer the statements to see where to focus.';a.sort((x,y)=>x[1]-y[1]);
+ return {Mindset:'Lowest area: mindset. Start with module 1 and try one low-risk task this week to build confidence.',Skills:'Lowest area: skills. Modules 3 and 4 (briefing and checking) will move this the most.',Access:'Lowest area: access. Ask your manager which tool is approved and block 30 minutes a week to practice.'}[a[0][0]]};
+
+V.guides=()=>`<section class="band"><div class="wrap">
+ <div class="sechead"><div><h1>Guides<span class="dot">.</span></h1><p class="lede">One-page references to keep open next to your AI tool.</p></div></div>
+ <div class="grid guide">
+  <div class="card"><h3>Five-part prompt</h3><div class="tpl" id="tpl">ROLE: You're helping [who / which team].
+TASK: Draft [the specific output].
+CONTEXT: Use [the notes or source below]. Audience: [who reads it].
+FORMAT: [Length and structure, e.g. three bullets, under 120 words].
+CHECK: Flag anything you're unsure about and list what you assumed.</div><div class="row"><button class="btn sm" data-copy="tpl">Copy template</button><a class="btn sm" href="#m3">Open the builder</a></div></div>
+  <div class="card"><h3>Data traffic light</h3><ul><li><b style="color:var(--ok)">Green</b>: public or made up. Any approved tool.</li><li><b style="color:var(--warn)">Yellow</b>: internal, not sensitive. Company business account only, if policy allows.</li><li><b style="color:var(--bad)">Red</b>: personal, health, financial, HR, passwords, NDA, trade secrets. Keep out unless a tool is approved for that exact data.</li></ul><p class="small">Slipped? Delete the chat if you can and tell your manager the same day.</p></div>
+  <div class="card"><h3>Five-point check</h3><ol><li>Numbers match the source</li><li>Names and facts match the source</li><li>No claims you can’t source</li><li>Nothing the reader needs is missing</li><li>Tone you’d sign your name to</li></ol></div>
+  <div class="card"><h3>Make a reply better</h3><ul><li>“Half the length. Keep the deadline.”</li><li>“Rewrite for a customer who is upset.”</li><li>“Ask me three questions before you start.”</li><li>“Give me three options in different tones.”</li><li>“What did you assume? List it.”</li><li>“Turn this into a table with owner and date.”</li></ul></div>
+  <div class="card"><h3>Good first workflows</h3><ul><li>Customer replies and follow-ups</li><li>Meeting notes into decisions and action items</li><li>Quotes, proposals and reports summarized</li><li>Job posts, policies and SOP first drafts</li><li>Data pulled from emails or PDFs into a table</li><li>Social posts and newsletters from your notes</li></ul></div>
+  <div class="card"><h3>30-day sprint rules</h3><ul><li>One workflow, chosen in module 5</li><li>Use it at least three times a week</li><li>Log minutes the old way and with AI</li><li>Share one win at the weekly check-in</li><li>Retake the readiness check at day 30</li></ul></div>
+ </div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+ <div class="sechead"><div><h2>Business AI tools, December 2026</h2><p class="lede">The four assistants most teams choose between. Use whichever your company approves.</p></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Business plan</th><th>List price per user</th><th>Best when</th></tr></thead><tbody>
+  ${[['ChatGPT','Business','$25 a month, or $20 a month billed yearly','You want a general assistant with saved GPTs, projects and connectors'],
+     ['Claude','Team (standard seat)','$25 a month, or $20 a month billed yearly','Long documents, careful writing and analysis, shared Projects'],
+     ['Gemini','Included in Google Workspace business plans','Part of the Workspace subscription; check your plan','Your team lives in Gmail, Docs, Sheets and Drive'],
+     ['Microsoft 365 Copilot','Copilot Business add-on','About $21 a month billed yearly, on top of Microsoft 365','Your team lives in Outlook, Word, Excel and Teams']].map(r=>`<tr>${r.map((c,j)=>`<td${j===0?' style="font-weight:600"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}
+ </tbody></table></div>
+ <p class="small" style="margin-top:12px">Prices are vendor list prices as published around December 14, 2026, in US dollars, and change often. Confirm on the vendor’s pricing page before buying. The business tiers of all four state that business data is handled under business terms; check each vendor’s data and training settings for your account.</p>
+</div></section>
+<section class="band"><div class="wrap">
+ <h2>Words you’ll hear</h2>
+ <div class="ideas">${[
+  ['Large language model (LLM)','The engine inside an AI assistant. It predicts likely text from patterns.'],
+  ['Prompt','What you type to the AI: your instructions, context and examples.'],
+  ['Hallucination','A confident answer that is made up or wrong. Why the check step exists.'],
+  ['Context window','How much text the AI can consider at once, such as a long document plus your chat.'],
+  ['Saved assistant','Reusable instructions and files: GPTs, Projects, Gems or agents depending on the tool.'],
+  ['Connector','A link that lets the AI read or act in another app, such as email or a drive. Connect only what you need.'],
+  ['Agent','An AI that carries out several steps on its own within limits you set. Start with small, reversible tasks.'],
+  ['Augmentation','Working with AI as a thinking and drafting partner while you decide.']
+ ].map(x=>`<div class="idea"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+</div></section>`;
+
+V.results=()=>{
+ const a=+S.timed.a||0,b=+S.timed.b||0,pct=a&&b?Math.round((a-b)/a*100):null;
+ const wk=weekly(),tot=totalSaved();
+ const rb=readyAvg('before'),ra=readyAvg('after');
+ const days=S.log.length?Math.max(1,(Date.now()-Math.min(...S.log.map(l=>l.ts)))/864e5):0;
+ const perWeek=days?tot/Math.max(1,days/7):0;
+ const yr=perWeek*48/60;
+ return `<section class="band"><div class="wrap">
+ <div class="sechead"><div><h1>My results<span class="dot">.</span></h1><p class="lede">Your before-and-after numbers. They stay in this browser until you ${CAN_SEND?'send':'copy'} them for your facilitator.</p></div>
+ <div class="row">${CAN_SEND?'<button class="btn pri" id="tosend">Send my results</button><button class="btn" id="copyres">Copy</button>':'<button class="btn pri" id="copyres">Copy my results</button>'}</div></div>
+ <div class="kpis">
+  <div class="kpi hl"><span class="small">Timed task</span><b class="num">${pct==null?'–':Math.abs(pct)+'%'}</b><span class="small">${pct==null?'':(pct>=0?'faster. ':'slower. ')}${a&&b?`${a} min before, ${b} min after`:'Log both timed tasks below'}</span></div>
+  <div class="kpi"><span class="small">Readiness</span><b class="num">${fmt(rb)} → ${fmt(ra)}</b><span class="small">Average of 5, before and after</span></div>
+  <div class="kpi"><span class="small">Time saved, last 7 days</span><b class="num">${fmt(wk/60)} h</b><span class="small">${S.log.length} uses logged in total</span></div>
+  <div class="kpi"><span class="small">Quiz points</span><b class="num">${quizTotal()}/18</b><span class="small">${doneCount()} of 6 modules done</span></div>
+ </div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap two">
+ <div class="card"><h3>Timed task</h3>
+  <p style="color:var(--muted)">Turn rough notes into a customer-ready email. Do version A at kickoff the way you normally work. Do version B after session 2 with AI and the five-part prompt. Score both with the rubric.</p>
+  <details><summary>Version A notes (before)</summary><div class="notes">Fictional practice notes. Customer: Lakeview Dental. Wants to move their monthly cleaning visit from Thursday to Friday starting next month. Our Friday crew has room after 3 pm. Price stays the same. Need their gate code again. Reply by end of week.</div></details>
+  <details><summary>Version B notes (after)</summary><div class="notes">Fictional practice notes. Customer: Oakridge Realty. Wants to add window cleaning to their weekly visit. Adds $60 per visit. Can start the second week of next month. Need a contact for ladder access on site. Reply by Wednesday.</div></details>
+  <details><summary>Quality rubric (10 points)</summary><ul class="small" style="color:var(--muted)"><li>Accurate to the notes: 3</li><li>Complete, nothing missing: 2</li><li>Clear and easy to act on: 2</li><li>Right tone for the customer: 2</li><li>Ready to send with no edits: 1</li></ul><p class="small">For the case study, a second person scores both drafts without knowing which is which.</p></details>
+  <div class="two" style="gap:12px;margin-top:10px">
+   <div><label for="ta">A: minutes</label><input id="ta" type="number" min="0" inputmode="numeric" value="${esc(S.timed.a)}"></div>
+   <div><label for="tb">B: minutes</label><input id="tb" type="number" min="0" inputmode="numeric" value="${esc(S.timed.b)}"></div>
+   <div><label for="qa">A: quality /10</label><input id="qa" type="number" min="0" max="10" inputmode="numeric" value="${esc(S.timed.qa)}"></div>
+   <div><label for="qb">B: quality /10</label><input id="qb" type="number" min="0" max="10" inputmode="numeric" value="${esc(S.timed.qb)}"></div>
+  </div>
+ </div>
+ <div class="card"><h3>What it adds up to</h3>
+  <div class="cmp" style="margin:10px 0 16px">
+   <div class="r"><span class="small">Before</span><div class="bar pre"><i style="width:${a?100:0}%"></i></div><span class="num">${a||'–'}m</span></div>
+   <div class="r"><span class="small">After</span><div class="bar"><i style="width:${a&&b?Math.min(100,b/a*100):0}%"></i></div><span class="num">${b||'–'}m</span></div>
+   <div class="r"><span class="small">Quality A</span><div class="bar pre"><i style="width:${(+S.timed.qa||0)*10}%"></i></div><span class="num">${S.timed.qa||'–'}</span></div>
+   <div class="r"><span class="small">Quality B</span><div class="bar"><i style="width:${(+S.timed.qb||0)*10}%"></i></div><span class="num">${S.timed.qb||'–'}</span></div>
+  </div>
+  <label for="rate">Loaded hourly cost of your time ($)</label><input id="rate" type="number" min="0" inputmode="numeric" value="${esc(S.rate)}">
+  <p style="margin-top:14px">At your logged pace of <b class="num">${fmt(perWeek/60)} h</b> a week, that is about <b class="num">${fmt(yr,0)} hours</b> and <b class="num">$${fmt(yr*(+S.rate||0),0)}</b> a year for you alone, over 48 working weeks.</p>
+  <p class="small">An estimate from your own log. It is not a guarantee, and it counts only logged uses.</p>
+ </div>
+</div></section>
+<section class="band"><div class="wrap">
+ <div class="sechead"><div><h2>Time-saved log</h2><p class="small">${S.sprint?`Sprint workflow: <b>${esc(S.sprint)}</b>`:'Pick a sprint workflow in module 5.'}</p></div></div>
+ ${logWidget()}
+ ${CAN_SEND?sendPanel():`<div class="two" style="margin-top:26px">
+  <div><label for="nm">Your name (optional, for the facilitator)</label><input id="nm" value="${esc(S.name)}" autocomplete="name"></div>
+  <div><label for="tm">Team or role</label><input id="tm" value="${esc(S.team)}"></div>
+ </div>`}
+ <details style="margin-top:20px"><summary>Start over</summary><p class="small">Clears every answer and log entry in this browser.</p><button class="btn sm" id="reset">Clear my data</button></details>
+</div></section>`;
+};
+const sendPanel=()=>`<div class="panel" id="sendbox" style="margin-top:26px"><h2>Send my results</h2>
+ <p style="color:var(--muted)">Sends your name, team, today's date and the numbers on this page to Advanced Automated Services. No account or email needed. Send at kickoff and again at the end; each send is kept.</p>
+ <div class="two" style="margin-top:14px">
+  <div><label for="nm">Your name</label><input id="nm" value="${esc(S.name)}" autocomplete="name" required></div>
+  <div><label for="tm">Team or role</label><input id="tm" value="${esc(S.team)}"></div>
+  <div><label for="nps">How likely are you to recommend this training to a colleague? (0 to 10)</label><select id="nps"><option value="">Skip</option>${[...Array(11).keys()].map(v=>`<option ${String(S.nps)===String(v)?'selected':''}>${v}</option>`).join('')}</select></div>
+  <div><label for="cm">One thing that changed for you (optional)</label><textarea id="cm" rows="2" maxlength="1000">${esc(S.comment)}</textarea></div>
+ </div>
+ <label class="chk"><input type="checkbox" id="qok" ${S.quoteOk?'checked':''}> AAS may quote my comment, with my first name and role, in a case study.</label>
+ <label class="chk"><input type="checkbox" id="cons" ${S.consent?'checked':''}> I agree to send these results. They go to a private sheet only AAS can open, are used to run this training and, without names, to report the pilot's results.</label>
+ <div class="row" style="margin-top:6px"><button class="btn pri" id="send">Send my results</button><span class="small" id="sendst" aria-live="polite">${S.sent?'Last sent '+esc(S.sent)+'.':''}</span></div>
+</div>`;
+const logWidget=()=>`<form id="logf" class="row" style="align-items:end">
+  <div style="flex:2 1 220px"><label for="ln">Task</label><input id="ln" value="${esc(S.sprint)}" placeholder="e.g. Customer follow-up email"></div>
+  <div style="flex:1 1 110px"><label for="lb">Old way (min)</label><input id="lb" type="number" min="0" inputmode="numeric" required></div>
+  <div style="flex:1 1 110px"><label for="la">With AI (min)</label><input id="la" type="number" min="0" inputmode="numeric" required></div>
+  <button class="btn pri" type="submit">Log it</button></form>
+ <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Date</th><th>Task</th><th>Old way</th><th>With AI</th><th>Saved</th><th></th></tr></thead><tbody>
+ ${S.log.length?S.log.slice().reverse().map(l=>`<tr><td>${new Date(l.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc(l.n)}</td><td class="n">${l.before}m</td><td class="n">${l.after}m</td><td class="n" style="color:var(--ok)">${Math.max(0,l.before-l.after)}m</td><td><button class="opt" data-del="${l.ts}" aria-label="Remove entry">Remove</button></td></tr>`).join(''):'<tr><td colspan="6" class="small">No entries yet. Log each use during your 30-day sprint.</td></tr>'}
+ </tbody></table></div>
+ ${S.log.length?`<p class="small">Total saved: <b class="num">${fmt(totalSaved()/60)} h</b> across ${S.log.length} uses.</p>`:''}`;
+
+V.facilitator=()=>{
+ const co=cohort();
+ return `<section class="band"><div class="wrap">
+ <h1>Facilitator guide<span class="dot">.</span></h1>
+ <p class="lede">Everything you need to run the pilot and turn it into a case study: the run of show, what to measure, and a cohort roll-up from participants’ copied results.</p>
+ <div class="kpis" style="margin-top:24px">
+  <div class="kpi"><span class="small">Group size</span><b class="num">10–25</b><span class="small">One team or department</span></div>
+  <div class="kpi"><span class="small">Live time</span><b class="num">2 × 3 h</b><span class="small">Virtual or on site</span></div>
+  <div class="kpi"><span class="small">Practice sprint</span><b class="num">30 days</b><span class="small">One workflow each</span></div>
+  <div class="kpi hl"><span class="small">Report due</span><b class="num">Week 7</b><span class="small">Before and after numbers</span></div>
+ </div>
+</div></section>
+<section class="band" style="background:var(--panel)"><div class="wrap two">
+ ${[['Session 1 run of show',[['0:00','Welcome, why we’re here, ground rules',15],['0:15','Module 1: AI in plain English + fit sort',40],['0:55','Module 2: Safe use + traffic light sort',35],['1:30','Break',10],['1:40','Module 3: Briefing + prompt builder on a real task',50],['2:30','Share-out: best prompt in the room',15],['2:45','Homework: list 5 weekly tasks',15]]],
+    ['Session 2 run of show',[['0:00','Wins since session 1',15],['0:15','Module 4: Check the work + spot the errors',40],['0:55','Module 5: Workflow picker, choose sprint',40],['1:35','Break',10],['1:45','Module 6: Save it, measure it, log it',35],['2:20','Timed task B with AI + rubric',25],['2:45','Sprint kickoff and questions',15]]]].map(s=>`<div class="card"><h3>${s[0]}</h3>
+  <div style="margin-top:8px">${s[1].map(r=>`<div style="display:grid;grid-template-columns:52px minmax(0,1fr) 54px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px"><span class="num" style="color:var(--blue-t)">${r[0]}</span><span>${r[1]}</span><span class="num small" style="text-align:right">${r[2]}m</span></div>`).join('')}</div></div>`).join('')}
+</div></section>
+<section class="band"><div class="wrap">
+ <h2>What to measure</h2><p class="lede">Targets come from the AAS pilot plan. They are goals to test, not results.</p>
+ <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Measure</th><th>How</th><th>Target</th></tr></thead><tbody>
+ ${[['Time on task','Timed task A at kickoff, matched task B after session 2','40% faster'],['Output quality','Blind-scored 10-point rubric on both drafts','+2 points'],['Knowledge','18 quiz points across the six modules','15 of 18 or better'],['Confidence and readiness','Readiness check before and after (1 to 5)','+1.5 average'],['Use at 30 days','Time-saved log and day-30 survey','60% using weekly'],['Satisfaction','Net promoter question plus a quote, with written permission','NPS 40+']].map(r=>`<tr><td style="font-weight:600">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}
+ </tbody></table></div>
+</div></section>
+<section class="band carbon"><div class="wrap">
+ <div class="sechead"><div><h2>Cohort roll-up</h2><p class="muted" style="color:#C9CEDA">Each participant presses “Copy my results” and sends it to you. Paste them all here, one per line.</p></div></div>
+ <div class="two">
+  <div><label for="co" style="color:#fff">Participant results</label><textarea id="co" style="min-height:220px;background:#15171C;color:#fff;border-color:#2A2D35" placeholder="AASPILOT|{...}">${esc(S.cohort)}</textarea>
+   <div class="row" style="margin-top:10px"><button class="btn pri" id="corun">Update roll-up</button><button class="btn" id="cocopy" style="background:transparent;color:#fff;border-color:#3A3E48">Copy case-study draft</button></div></div>
+  <div><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div class="kpi" style="background:#15171C"><span class="small">Participants</span><b class="num">${co.n}</b></div>
+   <div class="kpi hl"><span class="small">Timed task</span><b class="num">${co.pct==null?'–':Math.abs(co.pct)+'% '+(co.pct>=0?'faster':'slower')}</b></div>
+   <div class="kpi" style="background:#15171C"><span class="small">Readiness</span><b class="num">${fmt(co.rb)} → ${fmt(co.ra)}</b></div>
+   <div class="kpi" style="background:#15171C"><span class="small">Hours saved, logged</span><b class="num">${fmt(co.hrs)}</b></div>
+   <div class="kpi" style="background:#15171C"><span class="small">Quality</span><b class="num">${fmt(co.qa)} → ${fmt(co.qb)}</b></div>
+   <div class="kpi" style="background:#15171C"><span class="small">Using AI weekly</span><b class="num">${co.n?Math.round(co.weekly/co.n*100)+'%':'–'}</b></div>
+  </div></div>
+ </div>
+</div></section>
+<section class="band"><div class="wrap two">
+ <div class="card guide"><h3>Case study outline</h3><ol><li><b>Client and challenge</b>: who they are, team size, what work was slow.</li><li><b>Approach</b>: two sessions, six modules, 30-day sprint on one workflow each.</li><li><b>Results</b>: the roll-up numbers above, with how each was measured.</li><li><b>In their words</b>: two or three quotes, each with written permission.</li><li><b>What’s next</b>: the workflows the team kept and what they want to try.</li></ol><p class="small">Report only measured numbers. Name the client only with written permission.</p></div>
+ <div class="card guide"><h3>Prep checklist</h3><ul>${['Host, date and point of contact confirmed in writing','Approved AI tool confirmed; every participant logged in 2 days before','Company AI policy shared (or the AAS data policy as a starting point)','Practice files are fictional or sanitized by the client','Readiness check and timed task A done at kickoff','Second scorer lined up for blind quality scoring','Testimonial consent form ready','Weekly 15-minute check-in times booked for the sprint'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+</div></section>`;
+};
+const cohort=()=>{
+ const rows=(S.cohort||'').split(/\n+/).map(l=>{const i=l.indexOf('|');if(i<0)return null;try{return JSON.parse(l.slice(i+1))}catch(e){return null}}).filter(Boolean);
+ const avg=k=>{const v=rows.map(r=>r[k]).filter(x=>typeof x==='number'&&!isNaN(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const A=avg('a'),B=avg('b');
+ return {n:rows.length,pct:A&&B?Math.round((A-B)/A*100):null,rb:avg('rb'),ra:avg('ra'),qa:avg('qa'),qb:avg('qb'),hrs:rows.reduce((n,r)=>n+(+r.hrs||0),0),weekly:rows.filter(r=>r.uses>=3).length,rows};
+};
+
+/* ---------- widgets ---------- */
+const sorter=(key,set)=>{const st=S.sort[key]||{};const score=set.items.filter((x,i)=>st[i]===x[1]).length,ans=Object.keys(st).length;
+ return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="pill ${ans===set.items.length?(score>=set.items.length-2?'ok':'warn'):'b'}">${score} right of ${ans} answered (${set.items.length} total)</span><button class="btn sm" data-sreset="${key}">Reset</button></div>
+ <div class="sorter">${set.items.map((x,i)=>{const v=st[i];return `<div class="sitem ${v?'done '+(v===x[1]?'right':'wrong'):''}"><div>${esc(x[0])}</div>
+ <div class="opts">${set.opts.map(o=>`<button class="opt ${v===o[0]?'sel':''}" data-k="${o[0]}" data-sk="${key}" data-si="${i}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join('')}</div>
+ <div class="why">${v===x[1]?'<b style="color:var(--ok)">Right.</b>':`<b style="color:var(--bad)">Not quite: ${set.opts.find(o=>o[0]===x[1])[1]}.</b>`} ${esc(x[2])}</div></div>`}).join('')}</div>`};
+const promptW=()=>{const p=S.prompt,n=PF.filter(f=>(p[f[0]]||'').trim().length>8).length;
+ return `<div class="row" style="margin-bottom:14px"><span class="small">Starters:</span>${Object.keys(STARTERS).map(k=>`<button class="opt" data-starter="${esc(k)}">${esc(k)}</button>`).join('')}<button class="opt" data-starter="">Blank</button></div>
+ <div class="pb"><div>${PF.map(f=>`<div class="pfield"><label for="p-${f[0]}">${f[1]} <span>${f[2]}</span></label><textarea id="p-${f[0]}" data-pf="${f[0]}" rows="2">${esc(p[f[0]])}</textarea></div>`).join('')}</div>
+ <div><div class="row" style="justify-content:space-between"><h4>Your prompt</h4><span class="pill ${n===5?'ok':'b'}" id="pcount">${n} of 5 parts</span></div>
+ <div class="meter" id="pmeter">${PF.map((f,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>
+ <div class="preview" id="pprev">${prevText()}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="pcopy">Copy prompt</button></div>
+ <p class="small" style="margin-top:10px">Compare: a one-line prompt such as “Write a reply to this customer” usually gets a generic answer you have to rewrite.</p></div></div>`};
+const prevText=()=>{const p=S.prompt;const has=PF.some(f=>(p[f[0]]||'').trim());if(!has)return '<span style="color:#8C93A3">Fill the parts on the left, or pick a starter.</span>';
+ return PF.filter(f=>(p[f[0]]||'').trim()).map(f=>`<span class="k">${f[1].toUpperCase()}:</span> ${esc(p[f[0]].trim())}`).join('\n')};
+const promptPlain=()=>PF.filter(f=>(S.prompt[f[0]]||'').trim()).map(f=>`${f[1].toUpperCase()}: ${S.prompt[f[0]].trim()}`).join('\n');
+const spotW=()=>{const sp=S.spot,pick=new Set(sp.pick);const hits=SPOT.sents.filter((s,i)=>s[1]&&pick.has(i)).length,errs=SPOT.sents.filter(s=>s[1]).length;
+ return `<div class="spot"><div class="notes"><h4>Meeting notes (the source)</h4><ul>${SPOT.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+ <div class="draft"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h4>AI draft email</h4><span class="pill b">Example</span></div>
+ ${SPOT.sents.map((s,i)=>{let c='';if(sp.shown){c=s[1]?(pick.has(i)?'hit':'miss'):(pick.has(i)?'fp':'')}else if(pick.has(i))c='flag';
+  return `<button class="sent ${c}" data-sp="${i}" aria-pressed="${pick.has(i)}">${esc(s[0])}${sp.shown&&s[1]?`<small>${pick.has(i)?'Caught. ':'Missed. '}${esc(s[2])}</small>`:''}${sp.shown&&!s[1]&&pick.has(i)?'<small>This one matches the notes.</small>':''}</button>`}).join('')}
+ <div class="row" style="margin-top:12px;justify-content:space-between"><span class="small">${sp.shown?`You caught ${hits} of ${errs}.`:`${pick.size} flagged`}</span><div class="row"><button class="btn sm" id="spreset">Reset</button><button class="btn sm pri" id="spshow">${sp.shown?'Hide answers':'Show answers'}</button></div></div></div></div>`};
+const flowW=()=>{const fl=S.flows.map((f,i)=>({...f,i,s:flowScore(f)})).sort((a,b)=>b.s-a.s);const top=fl[0];
+ return `<div class="scroll"><table class="stack"><thead><tr><th>Task</th><th>Times a week</th><th>Minutes each</th><th>Risk</th><th>Easy to check?</th><th>Score</th><th></th></tr></thead><tbody>
+ ${S.flows.map((f,i)=>`<tr><td><input aria-label="Task name" data-fl="${i}" data-fk="n" value="${esc(f.n)}"></td>
+ <td><input aria-label="Times a week" type="number" min="0" data-fl="${i}" data-fk="f" value="${f.f}" style="max-width:90px"></td>
+ <td><input aria-label="Minutes each" type="number" min="0" data-fl="${i}" data-fk="m" value="${f.m}" style="max-width:90px"></td>
+ <td><select aria-label="Risk" data-fl="${i}" data-fk="r">${[['l','Low'],['m','Medium'],['h','High or red data']].map(o=>`<option value="${o[0]}" ${f.r===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></td>
+ <td><select aria-label="Easy to check" data-fl="${i}" data-fk="e">${[['e','Easy'],['m','Some effort'],['h','Hard']].map(o=>`<option value="${o[0]}" ${f.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></td>
+ <td class="n" style="font-weight:600;color:${top&&top.i===i?'var(--blue-t)':'inherit'}">${flowScore(f)}</td>
+ <td><button class="opt" data-fdel="${i}" aria-label="Remove task">Remove</button></td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="row" style="margin-top:12px"><button class="btn sm" id="fadd">Add a task</button><span class="small">Score = hours a month, lowered for risk and hard checking.</span></div>
+ ${top?`<div class="panel" style="background:var(--bg);margin-top:18px;border:1px solid var(--blue-200)"><span class="small">Top candidate</span><h3>${esc(top.n)}</h3><p style="color:var(--muted)">About ${fmt(top.f*top.m*4.33/60)} hours a month today. ${top.r==='h'?'High risk: fix the data question before using AI here.':'Saving even half would give back about '+fmt(top.f*top.m*4.33/120)+' hours a month.'}</p><button class="btn pri" id="fsprint" data-n="${esc(top.n)}">${S.sprint===top.n?'This is your sprint':'Make it my sprint'}</button></div>`:''}`};
+const quizW=m=>{const a=S.quiz[m.id]||{};return m.quiz.map((q,qi)=>{const v=a[qi];return `<div class="q"><h4>${qi+1}. ${esc(q[0])}</h4>
+ ${q[1].map((o,oi)=>`<button class="ans ${v!=null?(oi===q[2]?'c':(oi===v?'x':'')):''}" data-qm="${m.id}" data-qi="${qi}" data-oi="${oi}" ${v!=null?'aria-disabled="true"':''}>${esc(o)}</button>`).join('')}
+ ${v!=null?`<p class="fb"><b style="color:${v===q[2]?'var(--ok)':'var(--bad)'}">${v===q[2]?'Correct.':'Not quite.'}</b> ${esc(q[3])}</p>`:''}</div>`}).join('')+`<div class="row"><span class="pill ${quizScore(m.id)===3?'ok':'b'}">${quizScore(m.id)} of 3</span>${Object.keys(a).length?`<button class="btn sm" data-qreset="${m.id}">Try again</button>`:''}</div>`};
+
+/* ---------- router ---------- */
+const views=['home','course','check','guides','results','facilitator'];
+let cur='';
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ const id=M.some(m=>m.id===h)?h:(views.includes(h)?h:'home');
+ const same=id===cur;cur=id;
+ app.innerHTML=M.some(m=>m.id===id)?V.module(id):V[id]();
+ if(M.some(m=>m.id===id))paintModule(id);
+ for(const a of document.querySelectorAll('#nav a')){const t=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',t===id||(t==='course'&&id[0]==='m'&&id.length===2));if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page')}
+ if(!same)window.scrollTo(0,0);
+ document.title=(M.find(m=>m.id===id)?.title||{home:'AI at Work pilot',course:'Course',check:'Readiness check',guides:'Guides',results:'My results',facilitator:'Facilitator guide'}[id])+(id==='home'?'':' · AI at Work pilot');
+}
+function paintModule(id){const m=M.find(x=>x.id===id);const w=$('#widget');
+ w.innerHTML={fit:()=>sorter('fit',FIT),traffic:()=>sorter('traffic',TL),prompt:promptW,spot:spotW,flow:flowW,log:logWidget}[m.lab.widget]();
+ $('#quiz').innerHTML=quizW(m)}
+const rerender=()=>{const y=window.scrollY;const ae=document.activeElement?.id;route();window.scrollTo(0,y);if(ae&&document.getElementById(ae))document.getElementById(ae).focus()};
+const repaint=id=>{const y=window.scrollY;paintModule(id);window.scrollTo(0,y)};
+
+/* ---------- events ---------- */
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
+ if(d.go){location.hash=d.go;return}
+ if(d.sk){(S.sort[d.sk]||(S.sort[d.sk]={}))[d.si]=d.k;save();repaint(cur);return}
+ if(d.sreset){S.sort[d.sreset]={};save();repaint(cur);return}
+ if(d.qm){const a=S.quiz[d.qm]||(S.quiz[d.qm]={});if(a[d.qi]!=null)return;a[d.qi]=+d.oi;save();repaint(cur);return}
+ if(d.qreset){S.quiz[d.qreset]={};save();repaint(cur);return}
+ if(d.starter!=null){S.prompt=d.starter?{...STARTERS[d.starter]}:{role:'',task:'',context:'',format:'',check:''};save();repaint(cur);return}
+ if(t.id==='pcopy'){copy(promptPlain(),'Prompt copied');return}
+ if(d.sp!=null){if(S.spot.shown)return;const i=+d.sp,p=S.spot.pick;const k=p.indexOf(i);k<0?p.push(i):p.splice(k,1);save();repaint(cur);return}
+ if(t.id==='spshow'){S.spot.shown=!S.spot.shown;save();repaint(cur);return}
+ if(t.id==='spreset'){S.spot={pick:[],shown:false};save();repaint(cur);return}
+ if(t.id==='fadd'){S.flows.push({n:'New task',f:1,m:15,r:'l',e:'e'});save();repaint(cur);return}
+ if(d.fdel!=null){S.flows.splice(+d.fdel,1);save();repaint(cur);return}
+ if(t.id==='fsprint'){S.sprint=d.n;save();toast('Sprint workflow set');repaint(cur);return}
+ if(d.del){S.log=S.log.filter(l=>String(l.ts)!==d.del);save();cur.startsWith('m')?repaint(cur):rerender();return}
+ if(t.id==='complete'){const i=M.findIndex(m=>m.id===cur);S.done[cur]=true;save();toast('Module complete');location.hash=M[i+1]?M[i+1].id:'results';return}
+ if(d.rw){S._rw=d.rw;rerender();return}
+ if(d.q!=null){const w=S._rw||(readyDone('before')?'after':'before');S._rw=w;S.ready[w][d.q]=+d.v;save();rerender();return}
+ if(d.copy){copy($('#'+d.copy).textContent,'Template copied');return}
+ if(t.id==='copyres'){copy('AASPILOT|'+JSON.stringify(resObj()),'Results copied. Send them to your facilitator.');return}
+ if(t.id==='tosend'){const b=$('#sendbox');if(b){b.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#nm')?.focus({preventScroll:true}),400)}return}
+ if(t.id==='send'){const st=$('#sendst');st.className='small';
+  if(!S.name.trim()){st.textContent='Please type your name.';st.className='small no';$('#nm').focus();return}
+  if(!S.consent){st.textContent='Please tick the box to agree to send.';st.className='small no';$('#cons').focus();return}
+  t.disabled=true;st.textContent='Sending…';
+  sendData('pilot',sendObj()).then(()=>{S.sent=localDate()+' at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});save();st.textContent='Sent. Thank you. Last sent '+S.sent+'.';st.className='small ok';t.disabled=false;toast('Results sent')},
+   e=>{st.textContent='Not sent: '+e;st.className='small no';t.disabled=false});return}
+ if(t.id==='reset'){const keep=S.cohort;S=blank();S.cohort=keep;save();rerender();toast('Cleared');return}
+ if(t.id==='corun'){S.cohort=$('#co').value;save();rerender();return}
+ if(t.id==='cocopy'){S.cohort=$('#co').value;save();const c=cohort();
+  const txt=`Case study draft (fill in the bracketed parts)\n\nClient and challenge: [client, team size, the slow work]\n\nApproach: Two live sessions (six modules: Pick, Brief, Check, Own), then a 30-day practice sprint where each person used AI on one weekly workflow and logged the time.\n\nResults (${c.n} participants):\n- Timed task: ${c.pct==null?'[not measured]':(c.pct>0?c.pct+'% faster':Math.abs(c.pct)+'% slower')} on a matched before/after task\n- Quality: ${fmt(c.qa)} to ${fmt(c.qb)} out of 10 on a blind-scored rubric\n- Readiness: ${fmt(c.rb)} to ${fmt(c.ra)} out of 5\n- Logged time saved during the sprint: ${fmt(c.hrs)} hours\n- Using AI on their workflow 3+ times a week: ${c.n?Math.round(c.weekly/c.n*100)+'%':'[n/a]'}\n\nIn their words: [quote, with written permission]\n\nWhat's next: [workflows kept and next steps]`;
+  copy(txt,'Case-study draft copied');return}
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.pf){S.prompt[d.pf]=t.value;save();const n=PF.filter(f=>(S.prompt[f[0]]||'').trim().length>8).length;$('#pprev').innerHTML=prevText();$('#pcount').textContent=n+' of 5 parts';$('#pcount').className='pill '+(n===5?'ok':'b');$('#pmeter').innerHTML=PF.map((f,i)=>`<i class="${i<n?'on':''}"></i>`).join('');return}
+ if(['ta','tb','qa','qb'].includes(t.id)){S.timed[t.id[0]==='t'?t.id[1]:t.id]=t.value;save();return}
+ if(t.id==='rate'){S.rate=t.value;save();return}
+ if(t.id==='nm'){S.name=t.value;save();return}
+ if(t.id==='nps'){S.nps=t.value;save();return}
+ if(t.id==='cm'){S.comment=t.value;save();return}
+ if(t.id==='qok'){S.quoteOk=t.checked;save();return}
+ if(t.id==='cons'){S.consent=t.checked;save();return}
+ if(t.id==='tm'){S.team=t.value;save();return}
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.fl!=null){const f=S.flows[+d.fl];f[d.fk]=d.fk==='f'||d.fk==='m'?Math.max(0,+t.value||0):t.value;save();repaint(cur);return}
+ if(['ta','tb','qa','qb','rate'].includes(t.id)){setTimeout(rerender,0);return}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='logf')return;e.preventDefault();
+ const n=$('#ln').value.trim()||S.sprint||'Workflow',b=Math.max(0,+$('#lb').value||0),a=Math.max(0,+$('#la').value||0);
+ S.log.push({ts:Date.now(),n,before:b,after:a});if(!S.sprint)S.sprint=n;save();toast(`Logged ${Math.max(0,b-a)} minutes saved`);cur.startsWith('m')?repaint(cur):rerender()});
+document.addEventListener('keydown',e=>{const g=e.target.closest?.('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=g.dataset.go}});
+
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+<button type="button" class="aas-theme-btn" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+</button>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.aas-theme-btn'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function cur(){var t=d.getAttribute('data-theme');return t==='dark'||t==='light'?t:(mq&&mq.matches?'dark':'light')}
+function paint(){var k=cur()==='dark';b.setAttribute('aria-pressed',k?'true':'false');var l=k?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l;}
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('aas-theme',n)}catch(e){}paint();try{window.dispatchEvent(new CustomEvent('aas-themechange',{detail:n}))}catch(e){}});
+if(mq&&mq.addEventListener)mq.addEventListener('change',paint);try{new MutationObserver(paint).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}paint();})();</script>
+</body>
+</html>

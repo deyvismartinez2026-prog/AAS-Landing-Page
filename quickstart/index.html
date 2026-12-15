@@ -1,0 +1,1228 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- aas theme switch -->
+<script>window.AAS_ENDPOINT='https://script.google.com/macros/s/AKfycbzRGbUJkX2VR7MRWEdx7Ta_R4lmJsIZeZfWwIb2bZ5zTftq1bU0prI6qaOat6JjAvflZw/exec';</script><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('aas-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t='light';if(t)d.setAttribute('data-theme',t);})();</script>
+<style id="aas-theme-css">
+.aas-theme-btn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2147483000;width:46px;height:46px;border-radius:50%;border:1px solid rgba(11,12,15,.14);background:#FFFFFF;color:#0B0C0F;display:grid;place-items:center;cursor:pointer;padding:0;margin:0;box-shadow:0 6px 22px rgba(11,12,15,.18);transition:transform .2s cubic-bezier(.16,1,.3,1),background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.aas-theme-btn:hover{transform:translateY(-2px)}.aas-theme-btn:focus-visible{outline:3px solid #1F49FF;outline-offset:3px}
+.aas-theme-btn svg{width:20px;height:20px;display:block}.aas-theme-btn .i-sun{display:none}
+.aas-theme-btn[aria-pressed=true]{background:#15171C;color:#FFFFFF;border-color:rgba(255,255,255,.2);box-shadow:0 6px 22px rgba(0,0,0,.5)}
+.aas-theme-btn[aria-pressed=true] .i-sun{display:block}.aas-theme-btn[aria-pressed=true] .i-moon{display:none}
+@media print{.aas-theme-btn{display:none!important}}
+.aas-theme-btn.is-inline{position:relative;right:auto;bottom:auto;z-index:auto;width:34px;height:34px;flex:none;box-shadow:none}.aas-theme-btn.is-inline svg{width:17px;height:17px}.aas-theme-btn.is-inline:hover{transform:none}
+/* dark theme: AI Essentials Quick Start */
+:root[data-theme=dark]{color-scheme:dark;--page:#0B0C0F;--card:#15171C;--ink:#F4F6FA;--ink-2:#C9CEDA;--ink-3:#9AA1B2;--line:#2A2E37;--soft:#1D2027;
+--blue-700:#8DA4FF;--blue-50:#121A3D;--blue-100:#1B2350;--blue-200:#2A3A8A;
+--mint:#0F2E22;--mint-ink:#5FD6A0;--lav:#221B47;--lav-ink:#B6A6FF;--peach:#3A1D10;--peach-ink:#FFA77A;--sun:#33290A;--sun-ink:#FFD36B;--rose:#3D1512;--rose-ink:#FF9C90}
+:root[data-theme=dark] body{background:var(--page);color:var(--ink)}
+:root[data-theme=dark] .card{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 60px -30px rgba(0,0,0,.8)}
+:root[data-theme=dark] .t-mint,:root[data-theme=dark] .pane.good,:root[data-theme=dark] .quote.strong,:root[data-theme=dark] .choice.is-right{background:#0F2E22}
+:root[data-theme=dark] .t-lav{background:#1C1838}
+:root[data-theme=dark] .t-sun{background:#2A2208}
+:root[data-theme=dark] .t-peach,:root[data-theme=dark] .pane.weak{background:#2E1A10}
+:root[data-theme=dark] [style*="#DDF5EA"]{background:#0F2E22!important}
+:root[data-theme=dark] [style*="#E3E9FF"]{background:#1B2350!important}
+:root[data-theme=dark] [style*="#ECE8FF"]{background:#221B47!important}
+:root[data-theme=dark] [style*="#FFE9DE"]{background:#3A1D10!important}
+:root[data-theme=dark] [style*="#FFF3C9"]{background:#33290A!important}
+:root[data-theme=dark] [style*="color:#0B7A4B"]{color:#5FD6A0!important}
+:root[data-theme=dark] [style*="color:#1433C4"]{color:#8DA4FF!important}
+:root[data-theme=dark] [style*="color:#5B3FD1"]{color:#B6A6FF!important}
+:root[data-theme=dark] [style*="color:#855300"]{color:#FFD36B!important}
+:root[data-theme=dark] [style*="color:#B5470F"]{color:#FFA77A!important}
+:root[data-theme=dark] svg [fill="#DDF5EA"]{fill:#0F2E22}:root[data-theme=dark] svg [fill="#E3E9FF"]{fill:#1B2350}:root[data-theme=dark] svg [fill="#ECE8FF"]{fill:#221B47}:root[data-theme=dark] svg [fill="#FFE9DE"]{fill:#3A1D10}:root[data-theme=dark] svg [fill="#FFF3C9"]{fill:#33290A}
+:root[data-theme=dark] svg [fill="#0B7A4B"],:root[data-theme=dark] svg [stroke="#0B7A4B"]{fill:#5FD6A0}
+:root[data-theme=dark] .brand svg path{fill:#F4F6FA}
+:root[data-theme=dark] .eyebrow{color:#8DA4FF}
+.top{justify-content:flex-start}.top .brand{margin-right:auto}
+:root[data-theme=dark] svg [fill="#1433C4"]{fill:#8DA4FF}:root[data-theme=dark] svg [fill="#5B3FD1"]{fill:#B6A6FF}:root[data-theme=dark] svg [fill="#855300"]{fill:#FFD36B}:root[data-theme=dark] svg [fill="#B5470F"]{fill:#FFA77A}:root[data-theme=dark] svg [fill="#B42318"]{fill:#FF9C90}
+:root[data-theme=dark] .btn-primary:hover{background:#1433C4}
+
+</style>
+</head><body>
+<link rel="icon" type="image/png" href="../favicon.png"><title>AI Essentials Quick Start</title>
+<meta name="claude:search" content="A free, self-paced 30-minute course for federal employees on using an approved AI tool safely and well. Learners work through short lessons and checks, then see Advanced Automated Services training options and prices. Blue and white AAS brand.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A free, self-paced 30-minute course for federal employees on using an approved AI tool safely and well.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a full-screen course app. The window holds a slim brand bar and one card; the card's
+   stepper and Back/Next bar never move, and only the middle stage changes (and scrolls only if a
+   screen is taller than the window). Light-only, so every color is set explicitly. */
+:root {
+  color-scheme: light;
+  --page: #F2F4FA;
+  --card: #FFFFFF;
+  --ink: #12141A;
+  --ink-2: #4A5060;
+  --ink-3: #6E7482;
+  --line: #E2E6EF;
+  --soft: #F6F7FB;
+  --blue: #1F49FF;
+  --blue-700: #1433C4;
+  --blue-50: #F0F3FF;
+  --blue-100: #E3E9FF;
+  --blue-200: #C2D0FF;
+  --mint: #DDF5EA;  --mint-ink: #0B7A4B;
+  --lav: #ECE8FF;   --lav-ink: #5B3FD1;
+  --peach: #FFE9DE; --peach-ink: #B5470F;
+  --sun: #FFF3C9;   --sun-ink: #855300;
+  --rose: #FDE8E5;  --rose-ink: #B42318;
+  --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--page); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--sans); text-wrap: balance; }
+p, ul, ol, dl, figure { margin: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+[tabindex="-1"]:focus { outline: none; }
+.eyebrow { font: 500 12px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--blue); }
+.dot { color: var(--blue); }
+.svg-t { font-family: var(--sans); }
+.svg-m { font-family: var(--mono); }
+
+/* app shell: always exactly one window tall */
+.app { height: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 10px 14px; }
+.top { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 4px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 14.5px; }
+.brand svg { height: 20px; width: auto; }
+.tag { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-700); background: var(--blue-100); border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
+@media (max-width: 420px) { .brand { font-size: 12.5px; gap: 8px; } .brand svg { height: 17px; } }
+
+.card { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--card); border-radius: 24px; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(18,20,26,.04), 0 24px 60px -30px rgba(20,40,110,.30); }
+.stepper { flex: none; display: flex; gap: 4px; padding: 12px 20px; overflow-x: auto; scrollbar-width: none; }
+.stepper::-webkit-scrollbar { display: none; }
+.stop { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: transparent; font: 600 13.5px/1 var(--sans); color: var(--ink-3); padding: 6px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.stop:hover { background: var(--soft); color: var(--ink); }
+.stop .n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 500 10.5px/1 var(--mono); border: 1.5px solid var(--line); color: var(--ink-3); background: var(--card); flex: none; }
+.stop.done .n { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
+.stop.current { color: var(--ink); background: var(--blue-50); }
+.stop.current .n { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+@media (max-width: 820px) { .stop .lbl { display: none; } .stop.current .lbl { display: inline; } .stop { flex: 0 0 auto; } }
+.bar { flex: none; height: 4px; background: var(--line); }
+.bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 0 4px 4px 0; transition: width .35s ease; }
+
+/* the stage holds one screen; it scrolls only if that screen is taller than the window */
+.stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.screen { min-height: 100%; display: grid; align-content: center; padding: 22px 34px; }
+@media (max-width: 640px) { .screen { padding: 18px 16px; align-content: start; } }
+
+.nav { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--soft); }
+.nav .where { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 480px) { .nav .where { display: none; } .nav { padding: 10px 14px; } }
+
+/* learn screens: words on the left, picture on the right */
+.learn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
+@media (min-width: 860px) { .learn { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; } }
+.copy { display: grid; gap: 12px; min-width: 0; }
+.art { border-radius: 20px; padding: 12px; display: grid; place-items: center; min-width: 0; }
+.art svg { width: 100%; height: auto; max-width: 460px; max-height: max(150px, calc(100vh - 250px)); display: block; }
+@media (max-width: 859px) { .art { order: -1; } .art svg { max-height: 200px; } }
+.t-blue { background: var(--blue-50); } .t-mint { background: #EEF9F3; } .t-lav { background: #F4F2FF; } .t-sun { background: #FFF9E6; } .t-peach { background: #FFF3EC; }
+h1 { font-weight: 800; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.03; letter-spacing: -0.035em; }
+h2 { font-weight: 800; font-size: clamp(24px, 2.8vw, 31px); line-height: 1.14; letter-spacing: -0.02em; }
+h3 { font-weight: 700; font-size: 15.5px; }
+.lede { font-size: 18px; line-height: 1.5; color: var(--ink-2); max-width: 52ch; }
+.copy p { max-width: 60ch; }
+.muted { color: var(--ink-2); }
+.fine { color: var(--ink-3); font-size: 13.5px; line-height: 1.45; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font: 500 12px/1 var(--mono); color: var(--ink-2); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; }
+.toc { list-style: none; padding: 0; display: grid; gap: 6px; }
+.toc li { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 15.5px; }
+.toc li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 500 11.5px/1 var(--mono); flex: none; }
+.toc li:nth-child(1) span { background: var(--blue-100); color: var(--blue-700); }
+.toc li:nth-child(2) span { background: var(--mint); color: var(--mint-ink); }
+.toc li:nth-child(3) span { background: var(--lav); color: var(--lav-ink); }
+.toc li:nth-child(4) span { background: var(--sun); color: var(--sun-ink); }
+.toc li:nth-child(5) span { background: var(--peach); color: var(--peach-ink); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 560px) { .two { grid-template-columns: 1fr 1fr; } }
+.pane { border-radius: 14px; padding: 11px 14px; display: grid; gap: 4px; align-content: start; }
+.pane.good { background: #EEF9F3; } .pane.good h3 { color: var(--mint-ink); }
+.pane.weak { background: #FFF3EC; } .pane.weak h3 { color: var(--peach-ink); }
+.list { padding-left: 1.1em; display: grid; gap: 2px; font-size: 14.5px; line-height: 1.42; }
+.pane.good .list li::marker { color: var(--mint-ink); }
+.pane.weak .list li::marker { color: var(--peach-ink); }
+.callout { background: var(--blue-50); border-radius: 14px; padding: 11px 15px; font-weight: 600; color: var(--blue-700); line-height: 1.42; font-size: 15px; }
+.never { background: var(--rose); border-radius: 14px; padding: 12px 15px; display: grid; gap: 6px; }
+.never h3 { color: var(--rose-ink); }
+.never .list li::marker { color: var(--rose-ink); }
+.parts { display: grid; gap: 7px; }
+.parts > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; align-items: center; }
+.parts dt { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 7px 0; text-align: center; }
+.parts dd { margin: 0; font-size: 15px; line-height: 1.4; }
+.parts .p1 dt { background: var(--blue-100); color: var(--blue-700); }
+.parts .p2 dt { background: var(--lav); color: var(--lav-ink); }
+.parts .p3 dt { background: var(--mint); color: var(--mint-ink); }
+.parts .p4 dt { background: var(--peach); color: var(--peach-ink); }
+.quote { border-radius: 12px; padding: 9px 13px; font-size: 14.5px; line-height: 1.45; }
+.quote b { font: 500 11px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; margin-right: 6px; }
+.quote.weak { background: var(--rose); } .quote.weak b { color: var(--rose-ink); }
+.quote.strong { background: #EEF9F3; } .quote.strong b { color: var(--mint-ink); }
+.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 8px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 11px; align-items: start; font-size: 15.5px; line-height: 1.42; }
+.steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--sun); color: var(--sun-ink); display: grid; place-items: center; font: 500 11.5px/1 var(--mono); }
+
+/* practice screens: a short header, then the activity */
+.practice { display: grid; gap: 16px; width: 100%; max-width: 1000px; margin: 0 auto; }
+.p-head { display: grid; gap: 4px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 860px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; } .split.narrow-left { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+
+/* one-at-a-time cards (exercises and quiz) */
+.flash { background: var(--soft); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; display: grid; gap: 12px; width: 100%; max-width: 720px; margin: 0 auto; }
+.flash-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.q-count { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lav-ink); }
+.q-dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.q-dots i { width: 20px; height: 6px; border-radius: 3px; background: var(--line); }
+.q-dots i.ok { background: var(--mint-ink); } .q-dots i.no { background: var(--rose-ink); } .q-dots i.cur { background: var(--lav-ink); }
+.flash-q { font-weight: 700; font-size: 19px; line-height: 1.38; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { font: 600 15px/1 var(--sans); border-radius: 999px; padding: 12px 18px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.opt:hover:not([disabled]) { border-color: var(--blue-200); background: var(--blue-50); }
+.opt[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #FFFFFF; }
+.opt.is-right { border-color: var(--mint-ink); background: var(--mint); color: var(--mint-ink); }
+.opt[disabled] { cursor: default; }
+.fb { font-size: 15px; line-height: 1.45; border-radius: 12px; padding: 10px 12px; }
+.fb.ok { background: var(--mint); } .fb.no { background: var(--rose); }
+.fb b.ok { color: var(--mint-ink); } .fb b.no { color: var(--rose-ink); }
+.recap { list-style: none; padding: 0; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.4; }
+.recap li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; }
+.recap .mk { font: 600 13px/1.4 var(--mono); }
+.recap .mk.ok { color: var(--mint-ink); } .recap .mk.no { color: var(--rose-ink); }
+.big { font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+.choices { display: grid; gap: 7px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.choices legend { padding: 0; margin-bottom: 4px; float: left; width: 100%; }
+.choice { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 13px; cursor: pointer; font-size: 15.5px; line-height: 1.4; }
+.choice input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
+.choice:has(input:checked) { border-color: var(--blue); background: var(--blue-50); }
+.choice.is-right { border-color: var(--mint-ink); background: #EEF9F3; }
+.choice.is-wrong { border-color: var(--rose-ink); background: var(--rose); }
+.result { border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; }
+.result.pass { background: var(--mint); } .result.fail { background: var(--sun); }
+
+/* builder */
+.field { display: grid; gap: 5px; }
+.field label { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.field textarea, .field input { width: 100%; font: 400 15px/1.42 var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; resize: vertical; }
+.field textarea:focus, .field input:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 4px var(--blue-50); }
+.f1 label { color: var(--blue-700); } .f2 label { color: var(--lav-ink); } .f3 label { color: var(--mint-ink); } .f4 label { color: var(--peach-ink); }
+.fields { display: grid; gap: 10px; }
+.out-wrap { display: grid; gap: 10px; align-content: start; }
+.out { background: var(--blue-50); border-radius: 14px; padding: 13px 15px; font: 400 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copied { font-size: 14px; color: var(--ink-3); }
+.copied.ok { color: #0B7A4B; } .copied.no { color: #C4261D; }
+:root[data-theme=dark] .copied.ok { color: #4BD08F; } :root[data-theme=dark] .copied.no { color: #FF7A70; }
+.field select { width: 100%; font: 400 15px/1.42 var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px; min-height: 44px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; color: var(--ink-2, var(--ink)); }
+.chk input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--blue); }
+
+/* spot the errors */
+.source { background: var(--sun); border-radius: 16px; padding: 14px 16px; font: 400 14px/1.65 var(--mono); color: var(--ink); }
+.source b { display: block; font: 600 11.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--sun-ink); margin-bottom: 8px; }
+.sentences { list-style: none; padding: 0; display: grid; gap: 7px; }
+.sent { width: 100%; text-align: left; font: 400 15px/1.4 var(--sans); color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 13px; padding: 10px 13px; cursor: pointer; display: grid; gap: 4px; }
+.sent:hover { border-color: var(--blue-200); }
+.sent[aria-pressed="true"] { border-color: var(--rose-ink); background: var(--rose); }
+.sent .why { font-size: 13.5px; color: var(--ink-2); }
+.sent.right { border-color: var(--mint-ink); }
+.sent.wrong { border-color: var(--rose-ink); }
+
+/* first uses */
+.picks { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (min-width: 860px) { .picks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pick { height: 100%; display: grid; gap: 8px; align-content: start; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 14px; cursor: pointer; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.pick .pk { display: flex; justify-content: space-between; align-items: center; }
+.pick .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font: 500 11px/1 var(--mono); }
+.pick input { width: 18px; height: 18px; accent-color: var(--blue); margin: 0; }
+.pick:has(input:checked) { border-color: var(--blue); background: var(--blue-50); }
+.pick:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.plan { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 860px) { .plan { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plan-card { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.plan-card h4 { font-size: 16px; }
+.plan-card .out { background: var(--card); border: 1px solid var(--line); font-size: 13px; line-height: 1.55; padding: 10px 12px; }
+.mins { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: end; }
+.mins .field { width: 104px; }
+.mins .field label { color: var(--ink-3); font-size: 10.5px; }
+.mins input { padding: 7px 10px !important; }
+.saved { font-weight: 700; color: var(--mint-ink); font-size: 14px; }
+.empty { background: var(--soft); border-radius: 16px; padding: 18px; display: grid; gap: 10px; justify-items: start; }
+
+/* buttons */
+.btn { font: 700 15.5px/1 var(--sans); border: 0; border-radius: 999px; padding: 13px 22px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.btn-primary { background: var(--blue); color: #FFFFFF; box-shadow: 0 8px 18px -10px rgba(31,73,255,.7); }
+.btn-primary:hover { background: var(--blue-700); }
+.btn-ghost { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.btn-small { font-size: 14px; padding: 10px 15px; }
+.btn[disabled] { opacity: .4; cursor: not-allowed; box-shadow: none; }
+
+/* finish */
+.finish-head { display: flex; align-items: center; gap: 16px; }
+.finish-head svg { width: 64px; height: 64px; flex: none; }
+.record { border: 1.5px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; background: var(--card); align-content: start; }
+.record dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; }
+.record dl > div { display: grid; gap: 1px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; min-width: 0; }
+.record dt { font: 500 10.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.record dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.offer-panel { display: grid; gap: 10px; align-content: start; }
+.pkg { background: var(--blue); color: #FFFFFF; border-radius: 18px; padding: 16px 18px; display: grid; gap: 5px; }
+.pkg .id { font: 500 11.5px/1.3 var(--mono); letter-spacing: .06em; color: #DCE3FF; }
+.pkg h3 { font-size: 19px; }
+.pkg p { font-size: 14.5px; color: #E6EBFF; line-height: 1.42; }
+.pkg .price { font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; }
+.mini { display: grid; gap: 6px; }
+.mini div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; background: var(--soft); border-radius: 12px; padding: 9px 13px; font-size: 14.5px; }
+.mini b { font-variant-numeric: tabular-nums; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.email { font: 500 15px/1 var(--mono); background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; user-select: all; }
+
+/* shorter windows: tighten everything a notch */
+@media (max-height: 760px) and (min-width: 641px) {
+  .screen { padding-block: 14px; }
+  .stepper { padding-block: 8px; }
+  .nav { padding-block: 9px; }
+  .copy, .practice { gap: 10px; }
+  h1 { font-size: clamp(30px, 3.8vw, 42px); }
+  h2 { font-size: clamp(22px, 2.4vw, 27px); }
+  .lede { font-size: 16.5px; }
+  .toc { gap: 4px; } .toc li { font-size: 14.5px; }
+  .list, .parts dd, .steps li, .callout, .quote { font-size: 14px; }
+  .flash { padding: 14px 16px; gap: 10px; } .flash-q { font-size: 17.5px; }
+  .choice { padding: 8px 12px; font-size: 14.5px; }
+  .choices { gap: 6px; }
+  .btn { padding: 11px 19px; font-size: 15px; }
+  .btn-small { padding: 9px 14px; font-size: 13.5px; }
+  .pane { padding: 9px 12px; } .list { font-size: 13.5px; }
+  .sent { padding: 8px 12px; font-size: 14.5px; } .sent .why { font-size: 13px; }
+  .source { padding: 12px 14px; font-size: 13.5px; }
+  .field textarea { padding: 7px 10px; font-size: 14px; } .fields { gap: 8px; }
+  .finish-head svg { width: 50px; height: 50px; }
+  .pkg { padding: 12px 15px; } .pkg h3 { font-size: 17px; } .pkg .price { font-size: 21px; }
+  .record { padding: 13px; gap: 8px; }
+  .mini div { padding: 7px 12px; }
+}
+@media (max-width: 859px) { .art svg { max-height: 160px; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <span class="brand">
+      <svg viewBox="1.56 -55.27 181.62 56.35" role="img" aria-label="aas."><path fill="#12141A" d="M19.53 0.98Q14.31 0.98 10.23 -0.81Q6.15 -2.59 3.86 -6.15Q1.56 -9.72 1.56 -15.14Q1.56 -19.68 3.15 -22.8Q4.74 -25.93 7.54 -27.88Q10.35 -29.83 14.01 -30.88Q17.68 -31.93 21.83 -32.23Q26.46 -32.67 29.3 -33.11Q32.13 -33.54 33.42 -34.47Q34.72 -35.4 34.72 -37.06L34.72 -37.3Q34.72 -39.99 32.86 -41.5Q31.01 -43.02 27.78 -43.02Q24.32 -43.02 22.24 -41.5Q20.17 -39.99 19.58 -37.4L3.61 -37.94Q4.3 -42.92 7.25 -46.85Q10.21 -50.78 15.41 -53.03Q20.61 -55.27 27.98 -55.27Q33.15 -55.27 37.55 -54.05Q41.94 -52.83 45.21 -50.49Q48.49 -48.14 50.29 -44.78Q52.1 -41.41 52.1 -37.11L52.1 0L35.74 0L35.74 -7.67L35.35 -7.67Q33.84 -4.83 31.59 -2.93Q29.35 -1.03 26.34 -0.02Q23.34 0.98 19.53 0.98ZM24.85 -10.45Q27.64 -10.45 29.91 -11.6Q32.18 -12.74 33.52 -14.75Q34.86 -16.75 34.86 -19.43L34.86 -24.56Q34.13 -24.17 33.08 -23.85Q32.03 -23.54 30.76 -23.24Q29.49 -22.95 28.2 -22.75Q26.9 -22.56 25.73 -22.36Q23.24 -22.02 21.51 -21.17Q19.78 -20.31 18.9 -19.04Q18.02 -17.77 18.02 -15.97Q18.02 -13.28 19.92 -11.87Q21.83 -10.45 24.85 -10.45ZM72.23 0.98Q67.01 0.98 62.93 -0.81Q58.85 -2.59 56.56 -6.15Q54.26 -9.72 54.26 -15.14Q54.26 -19.68 55.85 -22.8Q57.44 -25.93 60.25 -27.88Q63.05 -29.83 66.71 -30.88Q70.38 -31.93 74.53 -32.23Q79.17 -32.67 82 -33.11Q84.83 -33.54 86.12 -34.47Q87.42 -35.4 87.42 -37.06L87.42 -37.3Q87.42 -39.99 85.56 -41.5Q83.71 -43.02 80.48 -43.02Q77.02 -43.02 74.94 -41.5Q72.87 -39.99 72.28 -37.4L56.31 -37.94Q57 -42.92 59.95 -46.85Q62.91 -50.78 68.11 -53.03Q73.31 -55.27 80.68 -55.27Q85.86 -55.27 90.25 -54.05Q94.64 -52.83 97.92 -50.49Q101.19 -48.14 102.99 -44.78Q104.8 -41.41 104.8 -37.11L104.8 0L88.44 0L88.44 -7.67L88.05 -7.67Q86.54 -4.83 84.29 -2.93Q82.05 -1.03 79.04 -0.02Q76.04 0.98 72.23 0.98ZM77.55 -10.45Q80.34 -10.45 82.61 -11.6Q84.88 -12.74 86.22 -14.75Q87.56 -16.75 87.56 -19.43L87.56 -24.56Q86.83 -24.17 85.78 -23.85Q84.73 -23.54 83.46 -23.24Q82.19 -22.95 80.9 -22.75Q79.61 -22.56 78.43 -22.36Q75.94 -22.02 74.21 -21.17Q72.48 -20.31 71.6 -19.04Q70.72 -17.77 70.72 -15.97Q70.72 -13.28 72.62 -11.87Q74.53 -10.45 77.55 -10.45ZM157.06 -37.89L141.19 -37.5Q140.85 -40.04 138.58 -41.7Q136.31 -43.36 132.89 -43.36Q129.87 -43.36 127.79 -42.16Q125.71 -40.97 125.71 -38.92Q125.71 -37.3 127.01 -36.08Q128.3 -34.86 131.77 -34.18L142.27 -32.23Q150.42 -30.71 154.43 -27.1Q158.43 -23.49 158.43 -17.48Q158.43 -11.87 155.16 -7.71Q151.89 -3.56 146.2 -1.27Q140.51 1.03 133.19 1.03Q121.52 1.03 114.78 -3.78Q108.04 -8.59 107.06 -16.7L124.2 -17.09Q124.79 -14.11 127.18 -12.57Q129.57 -11.04 133.23 -11.04Q136.6 -11.04 138.7 -12.28Q140.8 -13.53 140.8 -15.53Q140.8 -18.99 134.16 -20.26L124.64 -22.12Q116.49 -23.68 112.46 -27.64Q108.43 -31.59 108.43 -37.89Q108.43 -43.41 111.38 -47.27Q114.34 -51.12 119.76 -53.2Q125.18 -55.27 132.6 -55.27Q143.68 -55.27 150.06 -50.63Q156.43 -46 157.06 -37.89Z"/><circle fill="#1F49FF" cx="173.4" cy="-8.71" r="9.78"/></svg>
+      <span>Advanced Automated Services</span>
+    </span>
+    <span class="tag">Free course</span>
+  </header>
+
+  <div class="card" id="card">
+    <nav class="stepper" id="stepper" aria-label="Course steps"></nav>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="stage" id="stage">
+
+      <!-- 0 · Welcome -->
+      <section class="screen">
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Free course for public-sector employees</p>
+            <h1 tabindex="-1">AI Essentials Quick Start<span class="dot">.</span></h1>
+            <p class="lede">Learn to use your agency’s approved AI tool safely and well, one short step at a time.</p>
+            <ul class="chips"><li>About 30 minutes</li><li>5 lessons</li><li>10-question check</li><li>No sign-up</li></ul>
+            <ol class="toc">
+              <li><span>1</span>How AI tools work, and where they fail</li>
+              <li><span>2</span>Rules of the road</li>
+              <li><span>3</span>Prompting that works</li>
+              <li><span>4</span>Check before you use</li>
+              <li><span>5</span>Your first three uses</li>
+            </ol>
+            <p class="fine">Works with ChatGPT, Claude, Gemini and Microsoft Copilot. General guidance only: your agency’s AI policy comes first. Nothing you type here is sent anywhere; progress is saved in this browser.</p>
+          </div>
+          <figure class="art t-blue">
+            <svg viewBox="0 0 440 340" role="img" aria-label="A chat window where an AI tool drafts a status update. Labels for the four prompt parts float beside it, and a green check shows the draft was reviewed.">
+              <circle cx="380" cy="58" r="52" fill="#ECE8FF"/>
+              <circle cx="52" cy="296" r="42" fill="#DDF5EA"/>
+              <circle cx="404" cy="300" r="18" fill="#FFE9DE"/>
+              <rect x="34" y="40" width="320" height="256" rx="20" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <path d="M34 60a20 20 0 0 1 20 -20h280a20 20 0 0 1 20 20v14h-320z" fill="#F6F7FB"/>
+              <circle cx="58" cy="58" r="5" fill="#FDB8AE"/><circle cx="74" cy="58" r="5" fill="#FFDD80"/><circle cx="90" cy="58" r="5" fill="#9FE3C1"/>
+              <rect x="140" y="53" width="120" height="10" rx="5" fill="#E2E6EF"/>
+              <rect x="150" y="92" width="186" height="42" rx="16" fill="#1F49FF"/>
+              <text x="243" y="118" text-anchor="middle" font-size="13.5" font-weight="600" fill="#FFFFFF" class="svg-t">Draft my status update</text>
+              <rect x="54" y="150" width="232" height="124" rx="16" fill="#F0F3FF"/>
+              <text x="72" y="176" font-size="12.5" font-weight="700" fill="#12141A" class="svg-t">Progress</text>
+              <rect x="72" y="185" width="184" height="8" rx="4" fill="#C2D0FF"/>
+              <rect x="72" y="199" width="140" height="8" rx="4" fill="#C2D0FF"/>
+              <text x="72" y="228" font-size="12.5" font-weight="700" fill="#12141A" class="svg-t">Issues</text>
+              <rect x="72" y="237" width="164" height="8" rx="4" fill="#C2D0FF"/>
+              <rect x="72" y="251" width="112" height="8" rx="4" fill="#C2D0FF"/>
+              <circle cx="282" cy="268" r="22" fill="#0B7A4B"/>
+              <path d="M272 268l7 7l13-14" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="svg-m" font-size="11" font-weight="500" text-anchor="middle">
+                <rect x="318" y="146" width="64" height="28" rx="14" fill="#E3E9FF"/><text x="350" y="164" fill="#1433C4">TASK</text>
+                <rect x="306" y="182" width="88" height="28" rx="14" fill="#ECE8FF"/><text x="350" y="200" fill="#5B3FD1">CONTEXT</text>
+                <rect x="310" y="218" width="80" height="28" rx="14" fill="#DDF5EA"/><text x="350" y="236" fill="#0B7A4B">FORMAT</text>
+                <rect x="314" y="254" width="72" height="28" rx="14" fill="#FFE9DE"/><text x="350" y="272" fill="#B5470F">LIMITS</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 1 · Lesson 1 learn -->
+      <section class="screen" hidden>
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Lesson 1 of 5 · 5 min</p>
+            <h2 tabindex="-1">AI tools predict words. They don’t check facts.</h2>
+            <p class="muted">ChatGPT, Claude, Gemini and Copilot write by predicting likely next words from patterns in their training data and what you give them. They don’t know your agency, and they sound sure even when they’re wrong.</p>
+            <div class="two">
+              <div class="pane good"><h3>Good at</h3><ul class="list"><li>First drafts of emails and memos</li><li>Summaries of documents you provide</li><li>Plain-language rewrites</li><li>Turning notes into structure</li></ul></div>
+              <div class="pane weak"><h3>Weak at</h3><ul class="list"><li>Facts, numbers and citations</li><li>Math and exact counts</li><li>Your agency’s internal rules</li><li>Decisions about people’s benefits</li></ul></div>
+            </div>
+            <p class="callout">Treat every output as a first draft from a fast, confident new hire who has never worked at your agency.</p>
+          </div>
+          <figure class="art t-blue">
+            <svg viewBox="0 0 440 330" role="img" aria-label="A sentence, The meeting moved to, with a bar chart of likely next words: Tuesday 58 percent, Friday 24 percent, next week 12 percent, the Moon 1 percent.">
+              <rect x="24" y="22" width="392" height="66" rx="18" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <text x="48" y="63" font-size="20" font-weight="700" fill="#12141A" class="svg-t">The meeting moved to</text>
+              <rect x="282" y="40" width="110" height="32" rx="10" fill="#E3E9FF"/>
+              <rect x="296" y="62" width="82" height="3" rx="1.5" fill="#1F49FF"/>
+              <text x="24" y="122" font-size="11.5" fill="#6E7482" class="svg-m" letter-spacing="1">LIKELY NEXT WORD</text>
+              <g class="svg-t" font-size="15" font-weight="600" fill="#12141A">
+                <text x="24" y="157">Tuesday</text><text x="24" y="199">Friday</text><text x="24" y="241">next week</text><text x="24" y="283">the Moon</text>
+              </g>
+              <rect x="132" y="141" width="232" height="22" rx="11" fill="#1F49FF"/>
+              <rect x="132" y="183" width="96" height="22" rx="11" fill="#C2D0FF"/>
+              <rect x="132" y="225" width="48" height="22" rx="11" fill="#C2D0FF"/>
+              <rect x="132" y="267" width="8" height="22" rx="4" fill="#FDB8AE"/>
+              <g class="svg-m" font-size="13" font-weight="500" fill="#4A5060">
+                <text x="372" y="157">58%</text><text x="236" y="199">24%</text><text x="188" y="241">12%</text><text x="148" y="283">1%</text>
+              </g>
+              <text x="24" y="318" font-size="13.5" fill="#4A5060" class="svg-t">It picks likely words. It doesn’t look up the real date.</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2 · Lesson 1 practice -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 1 · Try it</p><h2 tabindex="-1">Good fit or poor fit?</h2><p class="muted">Six everyday tasks, one at a time. You’ll see why right away.</p></div>
+          <div class="flash" id="fit" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3 · Lesson 2 learn -->
+      <section class="screen" hidden>
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Lesson 2 of 5 · 6 min</p>
+            <h2 tabindex="-1">Rules of the road</h2>
+            <p class="muted">Use only the AI tools your agency approved, for the work it approved them for. Your agency’s policy and your supervisor’s direction always come first.</p>
+            <div class="never">
+              <h3>Keep out, unless your tool is approved for it</h3>
+              <ul class="list">
+                <li>Controlled Unclassified Information (CUI)</li>
+                <li>Personal data: SSNs, medical, financial or claims details</li>
+                <li>Procurement data: bids, pricing, source selection</li>
+                <li>Pre-decisional, privileged or law-enforcement-sensitive material</li>
+                <li>Passwords and security details</li>
+                <li>Classified information, which never goes in</li>
+              </ul>
+            </div>
+            <p class="callout">Prompts and outputs can be federal records, and you own anything you send, sign or publish.</p>
+          </div>
+          <figure class="art t-mint">
+            <svg viewBox="0 0 440 330" role="img" aria-label="Two trays. A green tray labeled OK to use holds a public press release, a meeting agenda and your own email draft. A red tray labeled Keep out holds SSNs, CUI, bid pricing, medical details, passwords and claim files.">
+              <rect x="18" y="20" width="196" height="290" rx="20" fill="#DDF5EA"/>
+              <circle cx="46" cy="52" r="13" fill="#0B7A4B"/>
+              <path d="M40 52l4.5 4.5l8-9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="68" y="57" font-size="15.5" font-weight="700" fill="#0B7A4B" class="svg-t">OK to use</text>
+              <g class="svg-t" font-size="13" font-weight="600" fill="#12141A">
+                <rect x="34" y="84" width="164" height="54" rx="12" fill="#FFFFFF"/><rect x="46" y="96" width="22" height="30" rx="4" fill="#C2D0FF"/><text x="78" y="108">Public press</text><text x="78" y="125">release</text>
+                <rect x="34" y="150" width="164" height="54" rx="12" fill="#FFFFFF"/><rect x="46" y="162" width="22" height="30" rx="4" fill="#ECE8FF"/><text x="78" y="174">Meeting</text><text x="78" y="191">agenda</text>
+                <rect x="34" y="216" width="164" height="54" rx="12" fill="#FFFFFF"/><rect x="46" y="228" width="22" height="30" rx="4" fill="#FFE9DE"/><text x="78" y="240">Your own</text><text x="78" y="257">email draft</text>
+              </g>
+              <rect x="226" y="20" width="196" height="290" rx="20" fill="#FDE8E5"/>
+              <circle cx="254" cy="52" r="13" fill="#B42318"/>
+              <rect x="247" y="50" width="14" height="4" rx="2" fill="#FFFFFF"/>
+              <text x="276" y="57" font-size="15.5" font-weight="700" fill="#B42318" class="svg-t">Keep out</text>
+              <g class="svg-m" font-size="12.5" font-weight="500" fill="#B42318" text-anchor="middle">
+                <rect x="242" y="86" width="82" height="32" rx="16" fill="#FFFFFF"/><text x="283" y="107">SSNs</text>
+                <rect x="332" y="86" width="74" height="32" rx="16" fill="#FFFFFF"/><text x="369" y="107">CUI</text>
+                <rect x="242" y="130" width="132" height="32" rx="16" fill="#FFFFFF"/><text x="308" y="151">Bid pricing</text>
+                <rect x="242" y="174" width="164" height="32" rx="16" fill="#FFFFFF"/><text x="324" y="195">Medical details</text>
+                <rect x="242" y="218" width="118" height="32" rx="16" fill="#FFFFFF"/><text x="301" y="239">Passwords</text>
+                <rect x="242" y="262" width="126" height="32" rx="16" fill="#FFFFFF"/><text x="305" y="283">Claim files</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4 · Lesson 2 practice -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 2 · Try it</p><h2 tabindex="-1">Can this go in the tool?</h2><p class="muted">Assume your agency approved the tool for general, non-sensitive work.</p></div>
+          <div class="flash" id="data" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 5 · Lesson 3 learn -->
+      <section class="screen" hidden>
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Lesson 3 of 5 · 8 min</p>
+            <h2 tabindex="-1">A strong prompt has four parts</h2>
+            <dl class="parts">
+              <div class="p1"><dt>Task</dt><dd>What you want, starting with a verb: draft, summarize, rewrite.</dd></div>
+              <div class="p2"><dt>Context</dt><dd>Who it’s for, the background, and the source material.</dd></div>
+              <div class="p3"><dt>Format</dt><dd>Length, structure, headings and tone.</dd></div>
+              <div class="p4"><dt>Limits</dt><dd>What to avoid and flag: “Use only the facts I gave you.”</dd></div>
+            </dl>
+            <p class="quote weak"><b>Weak</b>Write a status update.</p>
+            <p class="quote strong"><b>Strong</b>Draft a weekly status update for my supervisor from these notes. Under 150 words, headings Progress, Issues and Next week. Use only these facts and flag anything you’re unsure of.</p>
+            <p class="fine">Then improve it in the same chat: “Shorter.” “Put the issues first.” “Ask me questions if anything is missing.”</p>
+          </div>
+          <figure class="art t-lav">
+            <svg viewBox="0 0 440 330" role="img" aria-label="Four colored blocks labeled task, context, format and limits stack into a prompt, and an arrow leads to a neat, checked document.">
+              <g class="svg-m" font-size="12" font-weight="500" letter-spacing="1">
+                <rect x="20" y="26" width="206" height="62" rx="14" fill="#E3E9FF"/><text x="38" y="50" fill="#1433C4">TASK</text><rect x="38" y="60" width="150" height="7" rx="3.5" fill="#FFFFFF"/><rect x="38" y="72" width="104" height="7" rx="3.5" fill="#FFFFFF"/>
+                <rect x="20" y="98" width="206" height="62" rx="14" fill="#ECE8FF"/><text x="38" y="122" fill="#5B3FD1">CONTEXT</text><rect x="38" y="132" width="164" height="7" rx="3.5" fill="#FFFFFF"/><rect x="38" y="144" width="120" height="7" rx="3.5" fill="#FFFFFF"/>
+                <rect x="20" y="170" width="206" height="62" rx="14" fill="#DDF5EA"/><text x="38" y="194" fill="#0B7A4B">FORMAT</text><rect x="38" y="204" width="140" height="7" rx="3.5" fill="#FFFFFF"/><rect x="38" y="216" width="96" height="7" rx="3.5" fill="#FFFFFF"/>
+                <rect x="20" y="242" width="206" height="62" rx="14" fill="#FFE9DE"/><text x="38" y="266" fill="#B5470F">LIMITS</text><rect x="38" y="276" width="156" height="7" rx="3.5" fill="#FFFFFF"/><rect x="38" y="288" width="110" height="7" rx="3.5" fill="#FFFFFF"/>
+              </g>
+              <line x1="238" y1="165" x2="276" y2="165" stroke="#1F49FF" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="274,153 294,165 274,177" fill="#1F49FF"/>
+              <rect x="304" y="58" width="120" height="214" rx="16" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <rect x="320" y="78" width="66" height="10" rx="5" fill="#12141A"/>
+              <rect x="320" y="104" width="88" height="7" rx="3.5" fill="#C2D0FF"/><rect x="320" y="117" width="76" height="7" rx="3.5" fill="#C2D0FF"/><rect x="320" y="130" width="84" height="7" rx="3.5" fill="#C2D0FF"/>
+              <rect x="320" y="154" width="44" height="8" rx="4" fill="#12141A"/>
+              <rect x="320" y="172" width="88" height="7" rx="3.5" fill="#C2D0FF"/><rect x="320" y="185" width="64" height="7" rx="3.5" fill="#C2D0FF"/>
+              <rect x="320" y="209" width="52" height="8" rx="4" fill="#12141A"/>
+              <rect x="320" y="227" width="80" height="7" rx="3.5" fill="#C2D0FF"/>
+              <circle cx="414" cy="268" r="20" fill="#0B7A4B"/>
+              <path d="M405 268l6 6l12-13" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6 · Lesson 3 practice -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 3 · Try it</p><h2 tabindex="-1">Build your own prompt</h2><p class="muted">Edit the example or swap in a real task. Paste the result only into your agency’s approved tool.</p></div>
+          <div class="split">
+            <div class="fields">
+              <div class="field f1"><label for="pb-task">Task</label><textarea id="pb-task" rows="2">Draft a weekly status update for my supervisor.</textarea></div>
+              <div class="field f2"><label for="pb-context">Context</label><textarea id="pb-context" rows="2">I lead the records digitization project. This week: we scanned 4,200 of 5,000 files, the vendor’s laptops are delayed, and six staff finished training.</textarea></div>
+              <div class="field f3"><label for="pb-format">Format</label><textarea id="pb-format" rows="2">Under 150 words. Three headings: Progress, Issues, Next week. Plain language.</textarea></div>
+              <div class="field f4"><label for="pb-limits">Limits</label><textarea id="pb-limits" rows="2">Use only the facts above. Don’t invent numbers or dates. Flag anything you are unsure of.</textarea></div>
+            </div>
+            <div class="out-wrap">
+              <p class="eyebrow">Your prompt</p>
+              <div class="out" id="pb-out" aria-live="polite"></div>
+              <div class="row"><button class="btn btn-primary btn-small" type="button" id="pb-copy">Copy prompt</button><span class="copied" id="pb-copied" aria-live="polite"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · Lesson 4 learn -->
+      <section class="screen" hidden>
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Lesson 4 of 5 · 7 min</p>
+            <h2 tabindex="-1">Check before you use</h2>
+            <p class="muted">An AI draft is fast, but it isn’t finished. Run these five checks every time, and spend the most time on the parts a reader will rely on.</p>
+            <ol class="steps">
+              <li><span><b>Facts.</b> Check each claim against your source.</span></li>
+              <li><span><b>Numbers, names and dates.</b> Re-check every one.</span></li>
+              <li><span><b>Citations and links.</b> Confirm they exist and say what the draft claims.</span></li>
+              <li><span><b>Tone and audience.</b> Would you sign it as written?</span></li>
+              <li><span><b>Gaps.</b> What is missing, one-sided or assumed?</span></li>
+            </ol>
+          </div>
+          <figure class="art t-sun">
+            <svg viewBox="0 0 440 330" role="img" aria-label="A magnifying glass over an AI summary enlarges the date November 7, while a sticky note from the meeting says November 17. A checklist beside it has four checks and one flag.">
+              <rect x="20" y="22" width="262" height="288" rx="18" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <text x="42" y="56" font-size="14" font-weight="700" fill="#12141A" class="svg-t">AI summary</text>
+              <rect x="42" y="74" width="208" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="90" width="176" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="34" y="112" width="234" height="36" rx="10" fill="#FDE8E5"/>
+              <text x="46" y="136" font-size="14.5" font-weight="600" fill="#B42318" class="svg-t">Laptops arrive Nov 7</text>
+              <rect x="42" y="166" width="200" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="182" width="214" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="198" width="150" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="222" width="190" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="238" width="168" height="8" rx="4" fill="#E2E6EF"/>
+              <rect x="42" y="254" width="120" height="8" rx="4" fill="#E2E6EF"/>
+              <line x1="232" y1="160" x2="266" y2="196" stroke="#12141A" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="204" cy="130" r="42" fill="#FFFFFF" stroke="#12141A" stroke-width="7"/>
+              <text x="204" y="138" text-anchor="middle" font-size="24" font-weight="800" fill="#B42318" class="svg-t">Nov 7</text>
+              <rect x="172" y="146" width="64" height="4" rx="2" fill="#B42318"/>
+              <g transform="rotate(4 360 96)">
+                <rect x="298" y="44" width="124" height="104" rx="6" fill="#FFE68F"/>
+                <text x="314" y="76" font-size="12.5" font-weight="700" fill="#855300" class="svg-t">Meeting notes:</text>
+                <text x="314" y="112" font-size="26" font-weight="800" fill="#855300" class="svg-t">Nov 17</text>
+              </g>
+              <rect x="298" y="170" width="124" height="140" rx="16" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <circle cx="320" cy="194" r="8" fill="#0B7A4B"/><rect x="336" y="190" width="68" height="7" rx="3.5" fill="#E2E6EF"/>
+              <circle cx="320" cy="218" r="8" fill="#B42318"/><rect x="318.5" y="212" width="3" height="8" rx="1.5" fill="#FFFFFF"/><circle cx="320" cy="223" r="1.6" fill="#FFFFFF"/><rect x="336" y="214" width="60" height="7" rx="3.5" fill="#FDB8AE"/>
+              <circle cx="320" cy="242" r="8" fill="#0B7A4B"/><rect x="336" y="238" width="72" height="7" rx="3.5" fill="#E2E6EF"/>
+              <circle cx="320" cy="266" r="8" fill="#0B7A4B"/><rect x="336" y="262" width="56" height="7" rx="3.5" fill="#E2E6EF"/>
+              <circle cx="320" cy="290" r="8" fill="#0B7A4B"/><rect x="336" y="286" width="64" height="7" rx="3.5" fill="#E2E6EF"/>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 8 · Lesson 4 practice -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 4 · Try it</p><h2 tabindex="-1">Find the three errors</h2><p class="muted">Compare the AI summary with the meeting notes. Tap every wrong sentence, then check.</p></div>
+          <div class="split narrow-left">
+            <div class="source"><b>Meeting notes</b>Records digitization check-in, Tue Nov 3. Attendees: J. Ortiz (lead), M. Chen, R. Patel. Scanned to date: 4,200 of 5,000 files. Vendor laptops delayed; new delivery date Nov 17. Decision: pause scanning of oversized maps until the new scanner arrives. Action: M. Chen to update the risk log by Friday.</div>
+            <div style="display:grid;gap:10px">
+              <ul class="sentences" id="spot-items" aria-label="AI summary sentences"></ul>
+              <div class="row"><button class="btn btn-primary btn-small" type="button" id="spot-check">Check my answers</button><button class="btn btn-ghost btn-small" type="button" id="spot-reset">Try again</button><span class="copied" id="spot-score" aria-live="polite"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 · Lesson 5 learn -->
+      <section class="screen" hidden>
+        <div class="learn">
+          <div class="copy">
+            <p class="eyebrow">Lesson 5 of 5 · 4 min</p>
+            <h2 tabindex="-1">Start with three everyday tasks</h2>
+            <p class="muted">The best first uses share four traits. Pick tasks that are:</p>
+            <ul class="chips"><li>Frequent</li><li>Low-risk</li><li>Text-heavy</li><li>Easy to check</li></ul>
+            <p class="muted">Try each one this week with a starter prompt, and note how long it took before and after. Small, steady wins add up to hours a month.</p>
+            <p class="callout">Next, you’ll pick three tasks and get a starter prompt for each.</p>
+          </div>
+          <figure class="art t-peach">
+            <svg viewBox="0 0 440 330" role="img" aria-label="A weekly calendar with three AI tasks scheduled, email replies, a status report and a meeting summary, beside a stopwatch showing 25 minutes saved.">
+              <rect x="20" y="24" width="300" height="262" rx="18" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+              <path d="M20 42a18 18 0 0 1 18 -18h264a18 18 0 0 1 18 18v28h-300z" fill="#1F49FF"/>
+              <text x="40" y="54" font-size="15" font-weight="700" fill="#FFFFFF" class="svg-t">This week</text>
+              <g class="svg-m" font-size="11" font-weight="500" fill="#6E7482" text-anchor="middle">
+                <text x="62" y="94">MON</text><text x="118" y="94">TUE</text><text x="174" y="94">WED</text><text x="230" y="94">THU</text><text x="286" y="94">FRI</text>
+              </g>
+              <g fill="#F6F7FB">
+                <rect x="38" y="104" width="48" height="76" rx="10"/><rect x="94" y="104" width="48" height="76" rx="10"/><rect x="150" y="104" width="48" height="76" rx="10"/><rect x="206" y="104" width="48" height="76" rx="10"/><rect x="262" y="104" width="48" height="76" rx="10"/>
+                <rect x="38" y="188" width="48" height="80" rx="10"/><rect x="94" y="188" width="48" height="80" rx="10"/><rect x="150" y="188" width="48" height="80" rx="10"/><rect x="206" y="188" width="48" height="80" rx="10"/><rect x="262" y="188" width="48" height="80" rx="10"/>
+              </g>
+              <g class="svg-t" font-size="12.5" font-weight="700">
+                <rect x="38" y="118" width="112" height="30" rx="10" fill="#E3E9FF"/><text x="50" y="138" fill="#1433C4">Email replies</text>
+                <rect x="150" y="204" width="132" height="30" rx="10" fill="#ECE8FF"/><text x="162" y="224" fill="#5B3FD1">Meeting summary</text>
+                <rect x="206" y="140" width="104" height="30" rx="10" fill="#DDF5EA"/><text x="216" y="160" fill="#0B7A4B">Status report</text>
+              </g>
+              <rect x="346" y="164" width="22" height="16" rx="4" fill="#12141A"/>
+              <circle cx="357" cy="240" r="62" fill="#FFFFFF" stroke="#12141A" stroke-width="6"/>
+              <circle cx="357" cy="240" r="48" fill="none" stroke="#FFE9DE" stroke-width="10"/>
+              <circle cx="357" cy="240" r="48" fill="none" stroke="#B5470F" stroke-width="10" stroke-linecap="round" stroke-dasharray="125 400" transform="rotate(-90 357 240)"/>
+              <text x="357" y="244" text-anchor="middle" font-size="24" font-weight="800" fill="#12141A" class="svg-t">−25</text>
+              <text x="357" y="262" text-anchor="middle" font-size="11" fill="#4A5060" class="svg-m">MIN SAVED</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 10 · Lesson 5 pick -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 5 · Try it</p><h2 tabindex="-1">Pick your first three tasks</h2><p class="muted" id="pick-count">0 of 3 picked. Choose the tasks you do most often.</p></div>
+          <ul class="picks" id="pick-items"></ul>
+        </div>
+      </section>
+
+      <!-- 11 · Lesson 5 plan -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Lesson 5 · Your plan</p><h2 tabindex="-1">Your plan for this week</h2><p class="muted">Copy each starter prompt into your approved tool, fill in the brackets, and note the minutes.</p></div>
+          <div class="plan" id="plan"></div>
+        </div>
+      </section>
+
+      <!-- 12 · Knowledge check -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="p-head"><p class="eyebrow">Knowledge check · 5 min</p><h2 tabindex="-1">Ten quick questions</h2><p class="muted">One at a time. You need 8 to pass, and you can retake it as often as you like.</p></div>
+          <div class="split narrow-left" style="align-items:center">
+            <figure class="art t-lav" style="padding:8px">
+              <svg viewBox="0 0 440 230" role="img" aria-label="A clipboard with three answer choices, one selected, and a badge that says 8 of 10 to pass.">
+                <circle cx="70" cy="70" r="34" fill="#E3E9FF"/><circle cx="392" cy="186" r="26" fill="#DDF5EA"/>
+                <rect x="120" y="30" width="200" height="186" rx="16" fill="#FFFFFF" stroke="#E2E6EF" stroke-width="2"/>
+                <rect x="186" y="18" width="68" height="24" rx="8" fill="#5B3FD1"/>
+                <rect x="140" y="58" width="120" height="9" rx="4.5" fill="#12141A"/>
+                <rect x="140" y="82" width="160" height="34" rx="10" fill="#F6F7FB"/><circle cx="158" cy="99" r="7" fill="#FFFFFF" stroke="#C2D0FF" stroke-width="2"/><rect x="174" y="95" width="100" height="7" rx="3.5" fill="#E2E6EF"/>
+                <rect x="140" y="124" width="160" height="34" rx="10" fill="#E3E9FF" stroke="#1F49FF" stroke-width="2"/><circle cx="158" cy="141" r="7" fill="#1F49FF"/><circle cx="158" cy="141" r="2.6" fill="#FFFFFF"/><rect x="174" y="137" width="90" height="7" rx="3.5" fill="#C2D0FF"/>
+                <rect x="140" y="166" width="160" height="34" rx="10" fill="#F6F7FB"/><circle cx="158" cy="183" r="7" fill="#FFFFFF" stroke="#C2D0FF" stroke-width="2"/><rect x="174" y="179" width="110" height="7" rx="3.5" fill="#E2E6EF"/>
+                <rect x="296" y="36" width="128" height="34" rx="17" fill="#0B7A4B"/>
+                <text x="360" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF" class="svg-t">8 of 10 to pass</text>
+              </svg>
+            </figure>
+            <div class="flash" id="quiz" aria-live="polite" style="margin:0"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 · Finish -->
+      <section class="screen" hidden>
+        <div class="practice">
+          <div class="finish-head">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="22,40 16,62 24,57 29,63 32,44" fill="#1433C4"/>
+              <polygon points="42,40 48,62 40,57 35,63 32,44" fill="#1F49FF"/>
+              <circle cx="32" cy="27" r="22" fill="#1F49FF"/>
+              <circle cx="32" cy="27" r="16" fill="none" stroke="#C2D0FF" stroke-width="2"/>
+              <path d="M24 27l6 6l11-12" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="p-head"><p class="eyebrow">Finish</p><h2 tabindex="-1" id="finish-title">You’re done. Nice work.</h2><p class="muted" id="finish-sub">Copy your completion details, then see how to bring the hands-on version to your office.</p></div>
+          </div>
+          <div class="split">
+            <div class="record" id="record">
+              <p class="eyebrow">For your training record</p>
+              <div id="record-locked" class="empty">
+                <p class="muted">Pass the knowledge check to unlock your completion details.</p>
+                <button class="btn btn-ghost btn-small" type="button" id="go-quiz">Go to the knowledge check</button>
+              </div>
+              <div id="record-body" hidden style="display:grid;gap:10px">
+                <div class="field"><label for="learner" style="color:var(--ink-3)">Your name (optional)</label><input id="learner" type="text" autocomplete="name"></div>
+                <dl id="record-list"></dl>
+                <div id="send-box" hidden style="display:grid;gap:10px">
+                  <div class="field"><label for="office" style="color:var(--ink-3)">Agency or office (optional)</label><input id="office" type="text" autocomplete="organization"></div>
+                  <div class="field"><label for="rating" style="color:var(--ink-3)">How useful was this course? (optional)</label><select id="rating"><option value="">Skip</option><option value="5">5, very useful</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1, not useful</option></select></div>
+                  <div class="field"><label for="qs-comment" style="color:var(--ink-3)">Anything to tell us? (optional)</label><textarea id="qs-comment" rows="2" maxlength="1000"></textarea></div>
+                  <label class="chk"><input type="checkbox" id="qs-consent"> <span>Send my name, date and score to Advanced Automated Services. Only AAS can see it, and it is used to keep a record of who finished and to improve the course.</span></label>
+                  <div class="row"><button class="btn btn-primary btn-small" type="button" id="record-send">Send my completion</button><span class="copied" id="record-sent" aria-live="polite"></span></div>
+                </div>
+                <div class="row"><button class="btn btn-primary btn-small" type="button" id="record-copy">Copy completion details</button><span class="copied" id="record-copied" aria-live="polite"></span></div>
+                <p class="fine">Free and not accredited. Ask your training office how to record self-paced external training.</p>
+              </div>
+            </div>
+            <div class="offer-panel">
+              <p class="eyebrow">Bring the hands-on version to your office</p>
+              <div class="pkg"><span class="id">AAS-P01 · Package · one office</span><h3>Office AI Readiness</h3><p>AAS-301 for supervisors, AAS-201 hands-on lab for staff, and a results report with a time-saved estimate by day 40.</p><span class="price">$14,900</span></div>
+              <div class="mini">
+                <div><span>AAS-201 Applied AI Lab · 1 day, up to 25</span><b>$12,500</b></div>
+                <div><span>AAS-301 Leading AI-Enabled Teams · half day</span><b>$6,000</b></div>
+              </div>
+              <p class="fine">Priced under the $15,000 micro-purchase threshold. Your cardholder confirms the buying route. Owned by a service-disabled veteran. SBA VetCert application in preparation.</p>
+              <div class="contact"><span class="email" id="email">hello@aas.agency</span><button class="btn btn-ghost btn-small" type="button" id="email-copy">Copy email</button><button class="btn btn-ghost btn-small" type="button" id="restart">Start the course over</button><span class="copied" id="email-copied" aria-live="polite"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" type="button" id="back">Back</button>
+      <span class="where" id="where" aria-live="polite"></span>
+      <button class="btn btn-primary" type="button" id="next">Start lesson 1</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- saved progress (this browser only) ----------
+  var KEY = 'aas-quickstart-v3';
+  function fresh() { return { step: 0, done: [], picks: [], mins: {}, name: '', passedOn: '', score: 0, office: '', rating: '', comment: '', consent: false, sent: '' }; }
+  var state = fresh();
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') state = Object.assign(state, saved); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) n.setAttribute(k, attrs[k]);
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function copyText(text, sourceEl, statusEl) {
+    function fallback() {
+      if (sourceEl) { var r = document.createRange(); r.selectNodeContents(sourceEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      statusEl.textContent = 'Selected. Press Ctrl+C (or ⌘C) to copy.';
+    }
+    try { navigator.clipboard.writeText(text).then(function () { statusEl.textContent = 'Copied.'; }, fallback); } catch (e) { fallback(); }
+  }
+
+  // ---------- wizard ----------
+  var screens = $$('.screen');
+  var N = screens.length;
+  var STOPS = [
+    { label: 'Start', from: 0, to: 0, mark: '•' },
+    { label: 'AI tools', from: 1, to: 2, lesson: 1 },
+    { label: 'Rules', from: 3, to: 4, lesson: 2 },
+    { label: 'Prompts', from: 5, to: 6, lesson: 3 },
+    { label: 'Checking', from: 7, to: 8, lesson: 4 },
+    { label: 'First uses', from: 9, to: 11, lesson: 5 },
+    { label: 'Check', from: 12, to: 12, mark: '?' },
+    { label: 'Finish', from: 13, to: 13, mark: '✓' }
+  ];
+  var LESSON_END = { 2: 1, 4: 2, 6: 3, 8: 4, 11: 5 };
+  var NEXT = ['Start lesson 1', 'Try it', 'Next lesson', 'Try it', 'Next lesson', 'Try it', 'Next lesson', 'Try it', 'Next lesson', 'Try it', 'See my plan', 'Take the knowledge check', 'Finish', ''];
+  var stepper = $('#stepper'), stage = $('#stage');
+  STOPS.forEach(function (s) {
+    var b = el('button', { type: 'button', class: 'stop' });
+    b.innerHTML = '<span class="n">' + (s.lesson || s.mark) + '</span><span class="lbl">' + s.label + '</span>';
+    b.addEventListener('click', function () { go(s.from); });
+    stepper.appendChild(b);
+  });
+  function stopFor(i) { for (var k = 0; k < STOPS.length; k++) if (i >= STOPS[k].from && i <= STOPS[k].to) return k; return 0; }
+
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var leaving = state.step;
+    if (i > leaving && LESSON_END[leaving] && state.done.indexOf(LESSON_END[leaving]) < 0) state.done.push(LESSON_END[leaving]);
+    state.step = i;
+    save();
+    render(false);
+  }
+  function render(initial) {
+    var i = state.step;
+    screens.forEach(function (s, k) { s.hidden = k !== i; });
+    stage.scrollTop = 0;
+    $('#bar').style.width = (i / (N - 1) * 100) + '%';
+    var cur = stopFor(i);
+    $$('.stop', stepper).forEach(function (b, k) {
+      var s = STOPS[k];
+      var isDone = s.lesson ? state.done.indexOf(s.lesson) > -1 : (k === 0 ? i > 0 : k === 6 ? !!state.passedOn : false);
+      b.classList.toggle('current', k === cur);
+      b.classList.toggle('done', isDone && k !== cur);
+      if (k === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    var curBtn = $('.stop.current', stepper);
+    if (curBtn && stepper.scrollWidth > stepper.clientWidth) stepper.scrollLeft = curBtn.offsetLeft - 16;
+    $('#back').disabled = i === 0;
+    var next = $('#next');
+    next.hidden = i === N - 1;
+    next.textContent = NEXT[i] || 'Next';
+    $('#where').textContent = 'Step ' + (i + 1) + ' of ' + N;
+    if (i === 11) renderPlan();
+    if (i === 13) renderFinish();
+    if (!initial) { var h = $('h1, h2', screens[i]); if (h) h.focus({ preventScroll: true }); }
+  }
+  $('#next').addEventListener('click', function () { go(state.step + 1); });
+  $('#back').addEventListener('click', function () { go(state.step - 1); });
+
+  // ---------- one-at-a-time exercises (lessons 1 and 2) ----------
+  function flashExercise(root, options, items, noun) {
+    var st = { i: 0, res: [] };
+    function dots() {
+      return '<div class="q-dots" aria-hidden="true">' + items.map(function (_, k) {
+        return '<i class="' + (k < st.res.length ? (st.res[k] ? 'ok' : 'no') : (k === st.i ? 'cur' : '')) + '"></i>';
+      }).join('') + '</div>';
+    }
+    function draw() {
+      root.innerHTML = '';
+      if (st.i >= items.length) {
+        var right = st.res.filter(Boolean).length;
+        root.insertAdjacentHTML('beforeend', '<div class="flash-top"><span class="q-count">Done</span>' + dots() + '</div><p class="big">You got ' + right + ' of ' + items.length + ' right.</p>');
+        var ul = el('ul', { class: 'recap' });
+        items.forEach(function (it, k) {
+          var li = el('li');
+          li.appendChild(el('span', { class: 'mk ' + (st.res[k] ? 'ok' : 'no') }, st.res[k] ? '✓' : '✗'));
+          li.appendChild(el('span', null, it.q + ' <b>' + options.filter(function (o) { return o.value === it.a; })[0].label + '.</b>'));
+          ul.appendChild(li);
+        });
+        root.appendChild(ul);
+        var row = el('div', { class: 'row' });
+        var again = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Try again');
+        again.addEventListener('click', function () { st = { i: 0, res: [] }; draw(); });
+        row.appendChild(again);
+        row.appendChild(el('span', { class: 'copied' }, 'Press “Next lesson” below when you’re ready.'));
+        root.appendChild(row);
+        return;
+      }
+      var it = items[st.i];
+      root.insertAdjacentHTML('beforeend', '<div class="flash-top"><span class="q-count">' + noun + ' ' + (st.i + 1) + ' of ' + items.length + '</span>' + dots() + '</div>');
+      var q = el('p', { class: 'flash-q', id: root.id + '-q' }, it.q);
+      root.appendChild(q);
+      var opts = el('div', { class: 'opts', role: 'group', 'aria-labelledby': root.id + '-q' });
+      var fb = el('p', { class: 'fb', hidden: '' });
+      var nextBtn = el('button', { type: 'button', class: 'btn btn-primary btn-small', disabled: '' }, st.i === items.length - 1 ? 'See my score' : 'Next ' + noun.toLowerCase());
+      options.forEach(function (o) {
+        var b = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false' }, o.label);
+        b.addEventListener('click', function () {
+          var right = o.value === it.a;
+          st.res.push(right);
+          $$('.opt', opts).forEach(function (x, k) {
+            x.disabled = true;
+            if (options[k].value === it.a && !right) x.classList.add('is-right');
+          });
+          b.setAttribute('aria-pressed', 'true');
+          fb.hidden = false;
+          fb.className = 'fb ' + (right ? 'ok' : 'no');
+          fb.innerHTML = '<b class="' + (right ? 'ok' : 'no') + '">' + (right ? 'Right. ' : 'Not quite. ') + '</b>' + it.why;
+          root.querySelector('.q-dots').outerHTML = dots();
+          nextBtn.disabled = false;
+          nextBtn.focus();
+        });
+        opts.appendChild(b);
+      });
+      root.appendChild(opts);
+      root.appendChild(fb);
+      nextBtn.addEventListener('click', function () { st.i++; draw(); });
+      var row = el('div', { class: 'row' }); row.appendChild(nextBtn); root.appendChild(row);
+    }
+    draw();
+    return function reset() { st = { i: 0, res: [] }; draw(); };
+  }
+
+  var resetFit = flashExercise($('#fit'),
+    [{ label: 'Good fit', value: 'good' }, { label: 'Poor fit', value: 'poor' }],
+    [
+      { q: 'Draft a first version of next week’s team meeting agenda.', a: 'good', why: 'Low risk, easy to check, and a real time saver.' },
+      { q: 'Summarize a 40-page public report for your team.', a: 'good', why: 'A strong use. Check the key numbers against the report before you share it.' },
+      { q: 'Decide whether an applicant qualifies for benefits.', a: 'poor', why: 'Decisions about people’s rights or benefits need human judgment, and may count as high-impact AI use under your agency’s policy.' },
+      { q: 'Find the exact regulation that applies, with its citation.', a: 'poor', why: 'Tools can invent citations that look real. Use AI to suggest where to look, then confirm the source yourself.' },
+      { q: 'Rewrite a technical paragraph in plain language.', a: 'good', why: 'One of the best uses. Check that every requirement and date survived the rewrite.' },
+      { q: 'Total the final budget figures for a report.', a: 'poor', why: 'AI tools make arithmetic errors. Use a spreadsheet and check the totals.' }
+    ], 'Task');
+
+  var resetData = flashExercise($('#data'),
+    [{ label: 'Yes', value: 'yes' }, { label: 'No', value: 'no' }, { label: 'Check first', value: 'check' }],
+    [
+      { q: 'A public press release you want shortened.', a: 'yes', why: 'It is already public, so it is fine in an approved tool.' },
+      { q: 'A veteran’s name, Social Security number and diagnosis from a claim file.', a: 'no', why: 'That is personal and health information. It stays out unless the tool is approved for it.' },
+      { q: 'Your own draft email asking to move a team meeting.', a: 'yes', why: 'Routine, non-sensitive work. A good everyday use.' },
+      { q: 'A vendor’s prices from a proposal that is under evaluation.', a: 'no', why: 'Procurement-sensitive information. Keep it out of general-use tools.' },
+      { q: 'Meeting notes marked CUI.', a: 'no', why: 'Only if your agency approved this specific tool for CUI. Assume it is not unless you have been told so.' },
+      { q: 'A draft policy that has not been released yet.', a: 'check', why: 'Pre-decisional drafts depend on your agency’s policy. Ask before you paste.' }
+    ], 'Item');
+
+  // ---------- prompt builder (lesson 3) ----------
+  var pbIds = ['task', 'context', 'format', 'limits'];
+  function buildPrompt() {
+    var parts = pbIds.map(function (id) { return $('#pb-' + id).value.trim(); }).filter(Boolean);
+    $('#pb-out').textContent = parts.join('\n\n') || 'Fill in the four parts.';
+  }
+  pbIds.forEach(function (id) { $('#pb-' + id).addEventListener('input', buildPrompt); });
+  buildPrompt();
+  $('#pb-copy').addEventListener('click', function () { copyText($('#pb-out').textContent, $('#pb-out'), $('#pb-copied')); });
+
+  // ---------- spot the errors (lesson 4) ----------
+  var sentences = [
+    { t: 'The team met on Tuesday, November 3, to review the records digitization project.', err: false, why: 'Correct. Matches the notes.' },
+    { t: 'Scanning is 84% complete, with 4,200 of 5,000 files done.', err: false, why: 'Correct. 4,200 of 5,000 is 84%.' },
+    { t: 'The vendor confirmed the delayed laptops will arrive November 7.', err: true, why: 'Wrong date. The notes say November 17.' },
+    { t: 'Under agency directive 7-114.2, oversized maps must be scanned last.', err: true, why: 'Invented. The notes cite no directive.' },
+    { t: 'R. Patel will update the risk log by Friday.', err: true, why: 'Wrong person. The notes say M. Chen.' }
+  ];
+  var spotList = $('#spot-items');
+  sentences.forEach(function (s, i) {
+    var li = el('li');
+    var b = el('button', { type: 'button', class: 'sent', 'aria-pressed': 'false', 'data-i': String(i) });
+    b.appendChild(el('span', null, s.t));
+    b.appendChild(el('span', { class: 'why', hidden: '' }));
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+    li.appendChild(b);
+    spotList.appendChild(li);
+  });
+  $('#spot-check').addEventListener('click', function () {
+    var right = 0;
+    $$('.sent', spotList).forEach(function (b) {
+      var s = sentences[Number(b.getAttribute('data-i'))];
+      var picked = b.getAttribute('aria-pressed') === 'true';
+      var ok = picked === s.err;
+      if (ok) right++;
+      b.classList.toggle('right', ok); b.classList.toggle('wrong', !ok);
+      var why = $('.why', b);
+      why.hidden = !(s.err || picked);
+      why.textContent = (s.err ? (picked ? 'You caught it. ' : 'Missed. ') : 'This one was fine. ') + s.why;
+    });
+    $('#spot-score').textContent = right + ' of 5 judged correctly.' + (right === 5 ? ' Well done.' : '');
+  });
+  function resetSpot() {
+    $$('.sent', spotList).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.classList.remove('right', 'wrong'); $('.why', b).hidden = true; });
+    $('#spot-score').textContent = '';
+  }
+  $('#spot-reset').addEventListener('click', resetSpot);
+
+  // ---------- first three uses (lesson 5) ----------
+  var tasks = [
+    { id: 'email', name: 'Routine email replies', ic: 'EM', c: ['#E3E9FF', '#1433C4'], p: 'Draft a reply to this email. Keep it under 120 words, polite and direct. Use only the facts in the email and my notes: [paste email and notes]' },
+    { id: 'minutes', name: 'Meeting summaries', ic: 'MS', c: ['#ECE8FF', '#5B3FD1'], p: 'Summarize these meeting notes for attendees. List decisions, action items with owners and due dates, and open questions. Use only these notes: [paste notes]' },
+    { id: 'status', name: 'Status reports', ic: 'SR', c: ['#DDF5EA', '#0B7A4B'], p: 'Draft a weekly status update for my supervisor from these notes. Under 150 words, with headings Progress, Issues, Next week. Don’t invent numbers: [paste notes]' },
+    { id: 'plain', name: 'Plain-language rewrites', ic: 'PL', c: ['#FFE9DE', '#B5470F'], p: 'Rewrite this text in plain language for the public. Keep every requirement, date and deadline. Short sentences: [paste text]' },
+    { id: 'agenda', name: 'Meeting agendas', ic: 'AG', c: ['#FFF3C9', '#855300'], p: 'Draft a 45-minute meeting agenda on [topic] for [who is attending]. Give each item a time and name the decision we need.' },
+    { id: 'sop', name: 'First drafts of procedures', ic: 'SP', c: ['#E3E9FF', '#1433C4'], p: 'Turn these steps into a standard operating procedure with purpose, scope, numbered steps and roles. Flag any step that is unclear: [paste steps]' },
+    { id: 'faq', name: 'FAQ drafts from a policy', ic: 'FQ', c: ['#ECE8FF', '#5B3FD1'], p: 'From this policy text, draft 8 frequently asked questions with short answers. Quote the policy where you can, and list what it doesn’t answer: [paste policy]' },
+    { id: 'compare', name: 'Comparing two versions', ic: 'CV', c: ['#DDF5EA', '#0B7A4B'], p: 'Compare these two versions and list every change in a table with section, old text and new text. Don’t summarize: [paste both versions]' }
+  ];
+  var pickList = $('#pick-items');
+  tasks.forEach(function (t) {
+    var li = el('li');
+    var lab = el('label', { class: 'pick', for: 'pick-' + t.id });
+    var top = el('span', { class: 'pk' });
+    var ic = el('span', { class: 'ic', 'aria-hidden': 'true' }, t.ic);
+    ic.style.background = t.c[0]; ic.style.color = t.c[1];
+    var cb = el('input', { type: 'checkbox', id: 'pick-' + t.id, value: t.id });
+    if (state.picks.indexOf(t.id) > -1) cb.checked = true;
+    cb.addEventListener('change', function () {
+      if (cb.checked && state.picks.indexOf(t.id) < 0) state.picks.push(t.id);
+      if (!cb.checked) state.picks = state.picks.filter(function (x) { return x !== t.id; });
+      save(); updatePicks();
+    });
+    top.appendChild(ic); top.appendChild(cb);
+    lab.appendChild(top);
+    lab.appendChild(el('span', null, t.name));
+    li.appendChild(lab);
+    pickList.appendChild(li);
+  });
+  function updatePicks() {
+    var n = state.picks.length;
+    $('#pick-count').textContent = n === 3 ? 'Three picked. Press “See my plan” to get your starter prompts.' : n + ' of 3 picked. Choose the tasks you do most often.';
+    $$('input', pickList).forEach(function (cb) { cb.disabled = !cb.checked && n >= 3; });
+  }
+  updatePicks();
+  function renderPlan() {
+    var plan = $('#plan');
+    plan.innerHTML = '';
+    if (!state.picks.length) {
+      var e = el('div', { class: 'empty' });
+      e.appendChild(el('p', { class: 'muted' }, 'You haven’t picked any tasks yet.'));
+      var b = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Pick three tasks');
+      b.addEventListener('click', function () { go(10); });
+      e.appendChild(b);
+      plan.appendChild(e);
+      return;
+    }
+    state.picks.forEach(function (id) {
+      var t = tasks.filter(function (x) { return x.id === id; })[0];
+      if (!t) return;
+      var card = el('div', { class: 'plan-card' });
+      card.appendChild(el('h4', null, t.name));
+      var out = el('div', { class: 'out' }); out.textContent = t.p;
+      card.appendChild(out);
+      var row = el('div', { class: 'row' });
+      var btn = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Copy starter prompt');
+      var st = el('span', { class: 'copied', 'aria-live': 'polite' });
+      btn.addEventListener('click', function () { copyText(t.p, out, st); });
+      row.appendChild(btn); row.appendChild(st);
+      card.appendChild(row);
+      var m = state.mins[id] || {};
+      var mins = el('div', { class: 'mins' });
+      var savedEl = el('span', { class: 'saved', 'aria-live': 'polite' });
+      [['before', 'Usual min'], ['after', 'With AI']].forEach(function (pair) {
+        var f = el('div', { class: 'field' });
+        f.appendChild(el('label', { for: 'm-' + id + '-' + pair[0] }, pair[1]));
+        var inp = el('input', { id: 'm-' + id + '-' + pair[0], type: 'number', min: '0', inputmode: 'numeric' });
+        if (m[pair[0]] != null && m[pair[0]] !== '') inp.value = m[pair[0]];
+        inp.addEventListener('input', function () { state.mins[id] = state.mins[id] || {}; state.mins[id][pair[0]] = inp.value; save(); showSaved(); });
+        f.appendChild(inp); mins.appendChild(f);
+      });
+      function showSaved() {
+        var v = state.mins[id] || {}, b = parseFloat(v.before), a = parseFloat(v.after);
+        savedEl.textContent = (b >= 0 && a >= 0 && b > a) ? 'Saves ' + (b - a) + ' min' : '';
+      }
+      mins.appendChild(savedEl);
+      card.appendChild(mins);
+      showSaved();
+      plan.appendChild(card);
+    });
+  }
+
+  // ---------- knowledge check ----------
+  var questions = [
+    { q: 'An AI tool gives you a confident answer that cites a regulation. What should you do?', o: ['Use it. AI tools check their sources.', 'Confirm the citation exists and says what the answer claims.', 'Ask the tool if it is sure, then use it.'], a: 1 },
+    { q: 'Which of these can go into an AI tool approved for general, non-sensitive work?', o: ['A veteran’s Social Security number, to fill in a form', 'A public press release you want shortened', 'A bidder’s pricing from a proposal under evaluation'], a: 1 },
+    { q: 'Your agency’s AI policy says something different from this course. Which wins?', o: ['This course', 'Your agency’s policy', 'The AI vendor’s terms of service'], a: 1 },
+    { q: 'Which prompt is strongest?', o: ['“Write a status update.”', '“Write a status update about my project.”', '“Draft a 150-word status update for my supervisor using only these notes, with headings Progress, Issues and Next week.”'], a: 2 },
+    { q: 'A strong prompt has four parts: task, context, format and…', o: ['limits', 'a deadline', 'a word count'], a: 0 },
+    { q: 'What is a “hallucination” in an AI tool?', o: ['When the tool refuses to answer', 'Confident output that is false or made up', 'A slow or failed response'], a: 1 },
+    { q: 'Who is responsible for a memo you drafted with AI help and sent?', o: ['The AI vendor', 'You', 'Your IT office'], a: 1 },
+    { q: 'Which task is the poorest fit for an AI tool?', o: ['A first draft of a meeting agenda', 'Rewriting a paragraph in plain language', 'Deciding whether an applicant qualifies for benefits'], a: 2 },
+    { q: 'Prompts and outputs you create at work…', o: ['are never federal records', 'can be federal records, so follow your agency’s records guidance', 'are deleted automatically by the tool'], a: 1 },
+    { q: 'The best first tasks to try with AI are…', o: ['frequent, low-risk and easy to check', 'rare, high-stakes decisions', 'anything with personal information, since AI is careful'], a: 0 }
+  ];
+  var quiz = { i: 0, results: [], checked: false, finished: false, fresh: true };
+  var box = $('#quiz');
+  function today() { return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }); }
+  function qdots() {
+    return '<div class="q-dots" aria-hidden="true">' + questions.map(function (_, k) {
+      return '<i class="' + (k < quiz.results.length ? (quiz.results[k] ? 'ok' : 'no') : (k === quiz.i ? 'cur' : '')) + '"></i>';
+    }).join('') + '</div>';
+  }
+  function renderQuiz() {
+    box.innerHTML = '';
+    if (quiz.finished || (quiz.fresh && state.passedOn)) {
+      var right = quiz.finished ? quiz.results.filter(Boolean).length : state.score;
+      var pass = right >= 8;
+      var res = el('div', { class: 'result ' + (pass ? 'pass' : 'fail') });
+      res.appendChild(el('span', { class: 'big' }, 'You scored ' + right + ' of 10.'));
+      res.appendChild(el('p', null, pass ? 'You passed. Your completion details are on the next screen.' : 'You need 8 to pass. Review the lessons, then try again.'));
+      var row = el('div', { class: 'row' });
+      if (pass) { var c = el('button', { type: 'button', class: 'btn btn-primary btn-small' }, 'Get my completion details'); c.addEventListener('click', function () { go(13); }); row.appendChild(c); }
+      else { var r = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Review lesson 1'); r.addEventListener('click', function () { go(1); }); row.appendChild(r); }
+      var again = el('button', { type: 'button', class: 'btn btn-ghost btn-small' }, 'Retake the check');
+      again.addEventListener('click', function () { quiz = { i: 0, results: [], checked: false, finished: false, fresh: false }; renderQuiz(); });
+      row.appendChild(again);
+      res.appendChild(row);
+      box.appendChild(res);
+      return;
+    }
+    var item = questions[quiz.i];
+    box.insertAdjacentHTML('beforeend', '<div class="flash-top"><span class="q-count">Question ' + (quiz.i + 1) + ' of 10</span>' + qdots() + '</div>');
+    var fs = el('fieldset', { class: 'choices' });
+    var lg = el('legend', { class: 'flash-q' }); lg.textContent = item.q;
+    fs.appendChild(lg);
+    var act = el('button', { type: 'button', class: 'btn btn-primary btn-small', disabled: '' }, 'Check answer');
+    item.o.forEach(function (opt, j) {
+      var lab = el('label', { class: 'choice', for: 'qo' + j });
+      var r = el('input', { type: 'radio', name: 'quiz-q', id: 'qo' + j, value: String(j) });
+      r.addEventListener('change', function () { act.disabled = false; });
+      lab.appendChild(r); lab.appendChild(el('span', null, opt));
+      fs.appendChild(lab);
+    });
+    box.appendChild(fs);
+    var fb = el('p', { class: 'fb', hidden: '' });
+    box.appendChild(fb);
+    act.addEventListener('click', function () {
+      if (!quiz.checked) {
+        var picked = $('input[name="quiz-q"]:checked', fs);
+        if (!picked) return;
+        var ok = Number(picked.value) === item.a;
+        quiz.results.push(ok); quiz.checked = true;
+        $$('input', fs).forEach(function (x) { x.disabled = true; });
+        $$('.choice', fs).forEach(function (lab, j) { if (j === item.a) lab.classList.add('is-right'); else if (j === Number(picked.value)) lab.classList.add('is-wrong'); });
+        fb.hidden = false;
+        fb.className = 'fb ' + (ok ? 'ok' : 'no');
+        fb.innerHTML = ok ? '<b class="ok">Right.</b>' : '<b class="no">Not quite.</b> The answer is: ' + item.o[item.a];
+        act.textContent = quiz.i === questions.length - 1 ? 'See my score' : 'Next question';
+        box.querySelector('.q-dots').outerHTML = qdots();
+        act.focus();
+      } else {
+        quiz.checked = false;
+        if (quiz.i === questions.length - 1) {
+          quiz.finished = true;
+          var right = quiz.results.filter(Boolean).length;
+          if (right >= 8 && (!state.passedOn || right >= state.score)) { state.passedOn = today(); state.score = right; save(); render(true); }
+        } else { quiz.i++; }
+        renderQuiz();
+      }
+    });
+    var row = el('div', { class: 'row' }); row.appendChild(act); box.appendChild(row);
+  }
+  renderQuiz();
+
+  // ---------- finish ----------
+  var learner = $('#learner');
+  learner.value = state.name || '';
+  learner.addEventListener('input', function () { state.name = learner.value; save(); renderRecordList(); });
+  function recordRows() {
+    var rows = [];
+    if ((state.name || '').trim()) rows.push(['Name', state.name.trim()]);
+    return rows.concat([
+      ['Course', 'AI Essentials Quick Start'],
+      ['Provider', 'Advanced Automated Services'],
+      ['Format', 'Self-paced online, free'],
+      ['Length', '0.5 hour'],
+      ['Completed', state.passedOn],
+      ['Score', state.score + ' of 10 (pass mark 8)']
+    ]);
+  }
+  function renderRecordList() {
+    var dl = $('#record-list'); dl.innerHTML = '';
+    recordRows().forEach(function (r) { var d = el('div'); d.appendChild(el('dt', null, r[0])); var dd = el('dd'); dd.textContent = r[1]; d.appendChild(dd); dl.appendChild(d); });
+  }
+  function renderFinish() {
+    var passed = !!state.passedOn;
+    $('#record-locked').hidden = passed;
+    $('#record-body').hidden = !passed;
+    $('#finish-title').textContent = passed ? 'You’re done. Nice work.' : 'Almost there';
+    $('#finish-sub').textContent = passed ? 'Copy your completion details, then see how to bring the hands-on version to your office.' : 'Pass the knowledge check to unlock your completion details.';
+    if (passed) renderRecordList();
+  }
+  $('#go-quiz').addEventListener('click', function () { go(12); });
+
+  // ---------- send completion to the Google Sheet backend ----------
+  // Shown only when this page is served by the AAS Apps Script web app,
+  // or when a host page sets window.AAS_ENDPOINT to the web app URL.
+  var gsr = window.google && google.script && google.script.run;
+  var CAN_SEND = !!gsr || !!window.AAS_ENDPOINT;
+  function sendData(source, data) {
+    return new Promise(function (ok, no) {
+      if (gsr) { gsr.withSuccessHandler(ok).withFailureHandler(function (e) { no(e && e.message || String(e)); }).record(source, data); return; }
+      fetch(window.AAS_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ source: source, data: data }) })
+        .then(ok, function () { no('No connection. Try again.'); });
+    });
+  }
+  if (CAN_SEND) {
+    $('#send-box').hidden = false;
+    $('#record-copy').className = 'btn btn-ghost btn-small';
+    learner.previousElementSibling.textContent = 'Your name';
+    var office = $('#office'), rating = $('#rating'), qsc = $('#qs-comment'), cons = $('#qs-consent');
+    office.value = state.office || ''; rating.value = state.rating || ''; qsc.value = state.comment || ''; cons.checked = !!state.consent;
+    if (state.sent) $('#record-sent').textContent = 'Last sent ' + state.sent + '.';
+    office.addEventListener('input', function () { state.office = office.value; save(); });
+    rating.addEventListener('change', function () { state.rating = rating.value; save(); });
+    qsc.addEventListener('input', function () { state.comment = qsc.value; save(); });
+    cons.addEventListener('change', function () { state.consent = cons.checked; save(); });
+    $('#record-send').addEventListener('click', function () {
+      var st = $('#record-sent'), btn = this;
+      st.className = 'copied';
+      if (!(state.name || '').trim()) { st.textContent = 'Please type your name.'; st.className = 'copied no'; learner.focus(); return; }
+      if (!state.consent) { st.textContent = 'Please tick the box to send.'; st.className = 'copied no'; cons.focus(); return; }
+      var names = state.picks.map(function (id) { var t = tasks.filter(function (x) { return x.id === id; })[0]; return t ? t.name : id; });
+      var sum = function (k) { var n = 0, any = false; state.picks.forEach(function (id) { var v = parseFloat((state.mins[id] || {})[k]); if (v >= 0) { n += v; any = true; } }); return any ? n : null; };
+      var data = { name: state.name.trim(), date: state.passedOn, office: state.office, score: state.score,
+        lessons: state.done.length, workflows: names.join('; '), minBefore: sum('before'), minAfter: sum('after'),
+        rating: state.rating === '' ? null : +state.rating, comment: state.comment, consent: true };
+      btn.disabled = true; st.textContent = 'Sending…';
+      sendData('quickstart', data).then(function () {
+        state.sent = today(); save(); btn.disabled = false;
+        st.textContent = 'Sent. Thank you.'; st.className = 'copied ok';
+      }, function (e) { btn.disabled = false; st.textContent = 'Not sent: ' + e; st.className = 'copied no'; });
+    });
+  }
+  $('#record-copy').addEventListener('click', function () { copyText(recordRows().map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'), $('#record-list'), $('#record-copied')); });
+  $('#email-copy').addEventListener('click', function () { copyText('hello@aas.agency', $('#email'), $('#email-copied')); });
+  var armed = false;
+  $('#restart').addEventListener('click', function () {
+    var b = $('#restart');
+    if (!armed) { armed = true; b.textContent = 'Click again to clear your progress'; setTimeout(function () { armed = false; b.textContent = 'Start the course over'; }, 4000); return; }
+    armed = false; b.textContent = 'Start the course over';
+    state = fresh(); save();
+    $$('input', pickList).forEach(function (cb) { cb.checked = false; });
+    updatePicks(); resetFit(); resetData(); resetSpot();
+    learner.value = '';
+    if (CAN_SEND) { $('#office').value = ''; $('#rating').value = ''; $('#qs-comment').value = ''; $('#qs-consent').checked = false; $('#record-sent').textContent = ''; }
+    quiz = { i: 0, results: [], checked: false, finished: false, fresh: true };
+    renderQuiz();
+    go(0);
+  });
+
+  render(true);
+})();
+</script>
+
+<button type="button" class="aas-theme-btn" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+</button>
+<script>(function(){var d=document.documentElement,b=document.querySelector('.aas-theme-btn'),mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function cur(){var t=d.getAttribute('data-theme');return t==='dark'||t==='light'?t:(mq&&mq.matches?'dark':'light')}
+function paint(){var k=cur()==='dark';b.setAttribute('aria-pressed',k?'true':'false');var l=k?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l;}
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('aas-theme',n)}catch(e){}paint();try{window.dispatchEvent(new CustomEvent('aas-themechange',{detail:n}))}catch(e){}});
+var m=document.querySelector('header.top');if(m){m.appendChild(b);b.classList.add('is-inline');}
+if(mq&&mq.addEventListener)mq.addEventListener('change',paint);try{new MutationObserver(paint).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}paint();})();</script>
+</body></html>
